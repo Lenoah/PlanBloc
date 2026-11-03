@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QC
                                QScrollArea, QTableWidget, QTableWidgetItem, QToolButton, QVBoxLayout, QWidget)
 
 from .. import theme
-from ..store import DAY_NAMES, DataError, fmt_hours
+from ..store import DAY_NAMES, TRONC, DataError, bloc_label, fmt_hours
 from .common import Dot, ElidedLabel, Gauge, WeekNav, button, dot_icon, label, separator
 from .grid import BlockCard, PlanningGrid
 from .rail import ActivityRail
@@ -34,6 +34,40 @@ def _context_bar() -> tuple[QFrame, QHBoxLayout]:
     return bar, lay
 
 
+def _zoom_bar(grid: PlanningGrid, owner: QWidget) -> QFrame:
+    """−  Ajusté / 130 %  +  ·  Ajuster — avec Ctrl+molette, Ctrl+plus, Ctrl+moins et Ctrl+0."""
+    bar = QFrame()
+    bar.setObjectName("WeekNav")
+    lay = QHBoxLayout(bar)
+    lay.setContentsMargins(0, 0, 0, 0)
+    lay.setSpacing(0)
+    minus, plus, fit = QPushButton("−"), QPushButton("+"), QPushButton("⤢")
+    lab = QLabel()
+    lab.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    lab.setMinimumWidth(70)
+    for b, tip in ((minus, "Dézoomer (Ctrl + molette ou Ctrl −)"), (plus, "Zoomer (Ctrl + molette ou Ctrl +)"),
+                   (fit, "Ajuster à la fenêtre : toutes les semaines et tous les jours (Ctrl 0)")):
+        b.setFixedWidth(34)
+        b.setToolTip(tip)
+        b.setCursor(Qt.CursorShape.PointingHandCursor)
+    minus.clicked.connect(grid.zoom_out)
+    plus.clicked.connect(grid.zoom_in)
+    fit.clicked.connect(grid.zoom_fit)
+    for w in (minus, lab, plus, fit):
+        lay.addWidget(w)
+
+    def refresh() -> None:
+        lab.setText("Ajusté" if grid.zoom is None else f"{round(grid.zoom * 100)} %")
+        minus.setEnabled(grid.zoom is not None)
+        fit.setEnabled(grid.zoom is not None)
+    grid.zoom_changed.connect(refresh)
+    refresh()
+    for keys, slot in ((QKeySequence.StandardKey.ZoomIn, grid.zoom_in), (QKeySequence("Ctrl+="), grid.zoom_in),
+                       (QKeySequence.StandardKey.ZoomOut, grid.zoom_out), (QKeySequence("Ctrl+0"), grid.zoom_fit)):
+        QShortcut(QKeySequence(keys), owner, activated=slot)
+    return bar
+
+
 def _grid_holder(grid: QWidget) -> QScrollArea:
     holder = QWidget()
     holder.setObjectName("Transparent")
@@ -45,7 +79,6 @@ def _grid_holder(grid: QWidget) -> QScrollArea:
 
 class PlanningPage(QWidget):
     block_requested = Signal(str)
-    add_requested = Signal()
 
     def __init__(self, store, parent=None):
         super().__init__(parent)
@@ -54,11 +87,15 @@ class PlanningPage(QWidget):
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
         bar, bl = _context_bar()
-        bl.addWidget(label("Filière", muted=True))
-        self.filiere = QComboBox()
-        self.filiere.setMinimumWidth(220)
-        self.filiere.currentIndexChanged.connect(self._filiere_chosen)
-        bl.addWidget(self.filiere)
+        # Bloc → filière → groupe : viennent du fichier du groupe « attribution ».
+        self.bloc, self.filiere, self.groupe = QComboBox(), QComboBox(), QComboBox()
+        self.bloc.setMinimumWidth(90)
+        self.filiere.setMinimumWidth(200)
+        self.groupe.setMinimumWidth(130)
+        for text, cb in (("Bloc", self.bloc), ("Filière", self.filiere), ("Groupe", self.groupe)):
+            bl.addWidget(label(text, muted=True))
+            bl.addWidget(cb)
+            cb.currentIndexChanged.connect(self._view_chosen)
         bl.addWidget(separator())
         self.dot = Dot(theme.STATUS["ok"]["border"], 9)
         bl.addWidget(self.dot)
@@ -82,17 +119,17 @@ class PlanningPage(QWidget):
         cl.addWidget(close)
         self.overlay_chip.hide()
         bl.addWidget(self.overlay_chip)
+        self._week_nav_slot = bl
         bl.addWidget(WeekNav(store))
         lay.addWidget(bar)
 
         body = QHBoxLayout()
         body.setContentsMargins(0, 0, 0, 0)
         body.setSpacing(0)
-        rail = ActivityRail(store)
-        rail.add_requested.connect(self.add_requested)
-        body.addWidget(rail)
+        body.addWidget(ActivityRail(store))
         self.grid = PlanningGrid(store, editable=True)
         self.grid.block_clicked.connect(self.block_requested)
+        self._week_nav_slot.addWidget(_zoom_bar(self.grid, self))
         body.addWidget(_grid_holder(self.grid), 1)
         lay.addLayout(body, 1)
 
@@ -100,28 +137,31 @@ class PlanningPage(QWidget):
         QShortcut(QKeySequence(Qt.Key.Key_Escape), self, activated=lambda: self.set_overlay(None))
 
         store.message.connect(self.show_message)
-        store.changed.connect(self._refresh_filiere)
-        self._refresh_filiere()
+        store.changed.connect(self._refresh_view)
+        self._refresh_view()
 
-    def _refresh_filiere(self) -> None:
+    @staticmethod
+    def _fill(cb: QComboBox, items: list[tuple[str, str]], current: str) -> None:
+        cb.blockSignals(True)
+        if [(cb.itemText(i), cb.itemData(i)) for i in range(cb.count())] != items:
+            cb.clear()
+            for text, data in items:
+                cb.addItem(text, data)
+        cb.setCurrentIndex(max(0, cb.findData(current)))
+        cb.blockSignals(False)
+
+    def _refresh_view(self) -> None:
         st = self.store
-        items = list(st.filieres.items())
-        if [(self.filiere.itemData(i), self.filiere.itemText(i)) for i in range(self.filiere.count())] != items:
-            self.filiere.blockSignals(True)
-            self.filiere.clear()
-            for fid, name in items:
-                self.filiere.addItem(name, fid)
-            self.filiere.blockSignals(False)
-        idx = self.filiere.findData(st.filiere_id)
-        if idx >= 0 and idx != self.filiere.currentIndex():
-            self.filiere.blockSignals(True)
-            self.filiere.setCurrentIndex(idx)
-            self.filiere.blockSignals(False)
+        self._fill(self.bloc, [(bloc_label(b), b) for b in st.blocs()], st.bloc)
+        self._fill(self.filiere, [(f, f) for f in st.filieres()], st.filiere)
+        self._fill(self.groupe, [("Tous les groupes", "")] + [(g, g) for g in st.groupes()], st.groupe)
+        self.groupe.setEnabled(len(st.groupes()) > 1)
+        tronc = "Cours suivis par toutes les filières du bloc."
+        self.filiere.setToolTip(tronc if st.filiere == TRONC else
+                                "Les cours en tronc commun de ce bloc apparaissent aussi ici.")
 
-    def _filiere_chosen(self, _i: int) -> None:
-        fid = self.filiere.currentData()
-        if fid:
-            self.store.set_filiere(fid)
+    def _view_chosen(self, _i: int) -> None:
+        self.store.set_view(self.bloc.currentData(), self.filiere.currentData(), self.groupe.currentData() or "")
 
     def _toggle_overlay(self) -> None:
         """Ressource sous le curseur : le nom survolé, sinon l'intervenant de la séance survolée."""
@@ -135,7 +175,7 @@ class PlanningPage(QWidget):
                 break
             w = w.parentWidget()
         if not rid:
-            self.show_message("incomplet", "Placez le curseur sur le nom d'un intervenant ou d'un local dans une "
+            self.show_message("incomplet", "Placez le curseur sur le nom d'un enseignant ou d'un local dans une "
                                            "séance, puis appuyez sur D.")
             return
         self.set_overlay(None if rid == self.grid.overlay_id else rid)
@@ -155,8 +195,8 @@ class PlanningPage(QWidget):
 
 
 class ActivitiesView(QWidget):
-    add_requested = Signal()
-    HEADERS = ("Activité", "Filière", "Intervenant", "Local habituel", "Durée", "Séance", "Blocs placés",
+    """Cours de la vue choisie dans le Planning (bloc · filière · groupe), lus dans le fichier d'attribution."""
+    HEADERS = ("Code", "Cours (AA)", "Groupe", "Suivi par", "Enseignant", "Heures", "Séance", "Blocs placés",
                "Reste à placer")
 
     def __init__(self, store, parent=None):
@@ -165,14 +205,8 @@ class ActivitiesView(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(20, 18, 20, 18)
         lay.setSpacing(12)
-        top = QHBoxLayout()
-        self.summary = label(color="#4a5a6b")
-        top.addWidget(self.summary)
-        top.addStretch(1)
-        add = button("+  Nouvelle activité", "success")
-        add.clicked.connect(self.add_requested)
-        top.addWidget(add)
-        lay.addLayout(top)
+        self.summary = label(color="#4a5a6b", wrap=True)
+        lay.addWidget(self.summary)
         self.table = QTableWidget(0, len(self.HEADERS))
         self.table.setHorizontalHeaderLabels(self.HEADERS)
         self.table.verticalHeader().hide()
@@ -184,7 +218,7 @@ class ActivitiesView(QWidget):
         hh = self.table.horizontalHeader()
         hh.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         R = QHeaderView.ResizeMode
-        for i, mode in enumerate((R.Stretch, R.ResizeToContents, R.ResizeToContents, R.ResizeToContents,
+        for i, mode in enumerate((R.ResizeToContents, R.Stretch, R.ResizeToContents, R.Stretch, R.ResizeToContents,
                                   R.ResizeToContents, R.ResizeToContents, R.Stretch, R.ResizeToContents)):
             hh.setSectionResizeMode(i, mode)
         lay.addWidget(self.table, 1)
@@ -193,34 +227,40 @@ class ActivitiesView(QWidget):
 
     def refresh(self) -> None:
         st = self.store
-        order = {fid: i for i, fid in enumerate(st.filieres)}
-        acts = sorted(st.activities, key=lambda a: order.get(a.filiere_id, 99))
-        self.summary.setText(f"{len(st.filieres)} filières · {len(acts)} activités · "
-                             f"créneaux de {fmt_hours(st.block_hours)}")
+        acts = st.view_activities()
+        self.summary.setText(f"{st.view_label()} · {len(acts)} cours à planifier · créneaux de "
+                             f"{fmt_hours(st.block_hours)}. Les cours viennent du groupe « attribution » ; "
+                             "changez de bloc ou de filière dans l'onglet Planning.")
+        for row in range(self.table.rowCount()):        # anciennes jauges : à cacher avant leur destruction
+            old = self.table.cellWidget(row, 7)
+            if old:
+                old.hide()
+                self.table.removeCellWidget(row, 7)
         self.table.setRowCount(len(acts))
         for row, a in enumerate(acts):
             _, line = st.colors(a)
-            name = QTableWidgetItem(dot_icon(line), a.name)
+            self.table.setItem(row, 0, QTableWidgetItem(dot_icon(line), a.code))
+            name = QTableWidgetItem(a.name)
             f = name.font(); f.setBold(True); name.setFont(f)
-            self.table.setItem(row, 0, name)
-            self.table.setItem(row, 1, QTableWidgetItem(st.filieres.get(a.filiere_id, "—")))
-            self.table.setItem(row, 2, QTableWidgetItem(st.name(a.person_id) or "—"))
-            self.table.setItem(row, 3, QTableWidgetItem(st.name(a.room_id) or "—"))
-            self.table.setItem(row, 4, QTableWidgetItem(fmt_hours(a.hours)))
-            self.table.setItem(row, 5, QTableWidgetItem(fmt_hours(a.session_hours)))
+            self.table.setItem(row, 1, name)
+            self.table.setItem(row, 2, QTableWidgetItem(a.groupe_nom))
+            self.table.setItem(row, 3, QTableWidgetItem(", ".join(a.options) or TRONC))
+            self.table.setItem(row, 4, QTableWidgetItem(st.name(a.person_id) or "À attribuer"))
+            self.table.setItem(row, 5, QTableWidgetItem(fmt_hours(a.hours)))
+            self.table.setItem(row, 6, QTableWidgetItem(fmt_hours(st.session_hours(a))))
             holder = QWidget()
             hl = QHBoxLayout(holder)
             hl.setContentsMargins(8, 0, 12, 0)
             g = Gauge()
             g.set_values(st.total_blocks(a), st.placed_count(a.id))
             hl.addWidget(g)
-            self.table.setCellWidget(row, 6, holder)
+            self.table.setCellWidget(row, 7, holder)
             left = st.remaining_hours(a)
             text = "Complet" if left <= 0 else f"{fmt_hours(left)} ({st.remaining_blocks(a)} blocs)"
             item = QTableWidgetItem(text)
             item.setForeground(Qt.GlobalColor.darkGreen if left <= 0 else Qt.GlobalColor.darkYellow)
             f = item.font(); f.setBold(True); item.setFont(f)
-            self.table.setItem(row, 7, item)
+            self.table.setItem(row, 8, item)
 
 
 class ResourceView(QWidget):
@@ -249,12 +289,13 @@ class ResourceView(QWidget):
         chip_scroll.setWidget(chips_box)
         chip_scroll.viewport().setStyleSheet("background: transparent;")
         bl.addWidget(chip_scroll, 1)
-        bl.addWidget(label("🔒  Consultation seule · toutes filières", size=12, muted=True))
+        bl.addWidget(label("🔒  Consultation seule · tous blocs et filières", size=12, muted=True))
         bl.addWidget(WeekNav(store))
         lay.addWidget(bar)
         self.group = QButtonGroup(self)
         self.group.setExclusive(True)
         self.grid = PlanningGrid(store, editable=False)
+        bl.addWidget(_zoom_bar(self.grid, self))
         lay.addWidget(_grid_holder(self.grid), 1)
         store.changed.connect(self.refresh)
         self.refresh()
@@ -265,7 +306,7 @@ class ResourceView(QWidget):
 
     def refresh(self) -> None:
         res = self.store.resources[self.kind]
-        ids = [r.id for r in res]
+        ids = [r.key for r in res]
         if ids != self._ids:
             for b in self.chips.values():
                 self.group.removeButton(b)
@@ -278,19 +319,19 @@ class ResourceView(QWidget):
                 b.setProperty("chip", True)
                 b.setCheckable(True)
                 b.setCursor(Qt.CursorShape.PointingHandCursor)
-                b.clicked.connect(lambda _c=False, rid=r.id: self._select(rid))
+                b.clicked.connect(lambda _c=False, rid=r.key: self._select(rid))
                 self.group.addButton(b)
                 self.chips_lay.addWidget(b)
-                self.chips[r.id] = b
+                self.chips[r.key] = b
             self.chips_lay.addStretch(1)
             self._ids = ids
         if self.selected not in ids:
             self.selected = ids[0] if ids else None
         for r in res:
-            b = self.chips[r.id]
-            b.setText(f"{r.name}   {self.store.count_for_resource(r.id)}")
-            b.setToolTip(r.owner or "")
-            b.setChecked(r.id == self.selected)
+            b = self.chips[r.key]
+            b.setText(f"{r.name}   {self.store.count_for_resource(r.key)}")
+            b.setToolTip(r.owner + ("" if r.in_export else " · disponibilités pas encore encodées"))
+            b.setChecked(r.key == self.selected)
         if self.grid.resource_id != self.selected:
             self.grid.set_resource(self.selected)
 
@@ -305,7 +346,8 @@ class ConflictsView(QWidget):
         lay.setContentsMargins(20, 18, 20, 0)
         lay.setSpacing(10)
         lay.addWidget(label("Cliquez « Corriger » pour changer l'intervenant, le local ou le matériel de la séance. "
-                            "Vous pouvez aussi la déplacer dans le planning.", color="#4a5a6b", wrap=True))
+                            "Vous pouvez aussi la déplacer dans le planning. Tous les blocs et filières sont listés.",
+                            color="#4a5a6b", wrap=True))
         box = QWidget()
         box.setObjectName("Transparent")
         self.list_lay = QVBoxLayout(box)
@@ -346,7 +388,7 @@ class ConflictsView(QWidget):
             head = QHBoxLayout()
             head.setSpacing(10)
             head.addWidget(label(st.activity_name(b.activity_id), size=15, bold=True))
-            head.addWidget(label(st.filieres.get(st.filiere_of(b), ""), muted=True))
+            head.addWidget(label(st.audience_of(b), muted=True))
             head.addWidget(label(st.describe(b), color="#4a5a6b"))
             head.addStretch(1)
             col.addLayout(head)
@@ -403,7 +445,9 @@ class SettingsView(QWidget):
         self.files_lay.setSpacing(8)
         fl.addLayout(self.files_lay)
         imports = QHBoxLayout()
-        imp_dispo = button("Importer un export de disponibilités…")
+        imp_dispo = button("Importer un fichier d'un autre groupe…")
+        imp_dispo.setToolTip("Export de disponibilités (dispo-export-….json) ou fichier d'attribution "
+                             "(attribution….json). Il est copié dans le dossier de données.")
         imp_dispo.clicked.connect(self._import_dispo)
         imp = button("Importer un dossier…")
         imp.clicked.connect(self._import)
@@ -473,11 +517,16 @@ class SettingsView(QWidget):
 
     def _import_dispo(self) -> None:
         start = str(self.store.data_dir or Path.home())
-        path, _ = QFileDialog.getOpenFileName(self, "Export du groupe « disponibilités »", start, "JSON (*.json)")
+        path, _ = QFileDialog.getOpenFileName(self, "Fichier du groupe « disponibilités » ou « attribution »",
+                                              start, "JSON (dispo-export*.json attribution*.json);;JSON (*.json)")
         if not path:
             return
+        if not (Path(path).match("dispo-export*.json") or Path(path).match("attribution*.json")):
+            QMessageBox.warning(self, "Fichier non reconnu", "Le nom doit commencer par « dispo-export » "
+                                "(groupe disponibilités) ou « attribution » (groupe attribution).")
+            return
         try:
-            self._warn_bad(self.store.import_dispo(Path(path)))
+            self._warn_bad(self.store.import_file(Path(path)))
         except OSError as e:
             QMessageBox.critical(self, "Import impossible", str(e))
 

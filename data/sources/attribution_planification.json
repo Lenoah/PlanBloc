@@ -1,0 +1,6535 @@
+{
+  "format": "attribution-aa",
+  "version": 2,
+  "genere_le": "2026-11-03T16:20:11",
+  "enseignants": [
+    {
+      "id": "fabraham@he2b.be",
+      "nom": "ABRAHAM F.",
+      "email": "fabraham@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "nbaiboun@he2b.be",
+      "nom": "BAIBOUN N.",
+      "email": "nbaiboun@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "sberge@he2b.be",
+      "nom": "BERGE S.",
+      "email": "sberge@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "lbontemps@he2b.be",
+      "nom": "BONTEMPS L.",
+      "email": "lbontemps@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "bbottin@he2b.be",
+      "nom": "BOTTIN B.",
+      "email": "bbottin@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "fboulenger@he2b.be",
+      "nom": "BOULENGER F.",
+      "email": "fboulenger@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "dbreyne@he2b.be",
+      "nom": "BREYNE D.",
+      "email": "dbreyne@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "mcalvez@he2b.be",
+      "nom": "CALVEZ M.",
+      "email": "mcalvez@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "nclaessens@he2b.be",
+      "nom": "CLAESSENS N.",
+      "email": "nclaessens@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "acolonval@he2b.be",
+      "nom": "COLONVAL A.",
+      "email": "acolonval@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "vdeheyn@he2b.be",
+      "nom": "DE HEYN V.",
+      "email": "vdeheyn@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "odebia@he2b.be",
+      "nom": "DEBIA O.",
+      "email": "odebia@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "adegeest@he2b.be",
+      "nom": "DEGEEST A.",
+      "email": "adegeest@he2b.be",
+      "total_heures": 78
+    },
+    {
+      "id": "bdegrange@he2b.be",
+      "nom": "DEGRANGE B.",
+      "email": "bdegrange@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "adelahaye@he2b.be",
+      "nom": "DELAHAYE A.",
+      "email": "adelahaye@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "jderrien@he2b.be",
+      "nom": "DERRIEN J.",
+      "email": "jderrien@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "cfraipont@he2b.be",
+      "nom": "FRAIPONT C.",
+      "email": "cfraipont@he2b.be",
+      "total_heures": 48
+    },
+    {
+      "id": "sgarcia@he2b.be",
+      "nom": "GARCIA S.",
+      "email": "sgarcia@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "lgauthier@he2b.be",
+      "nom": "GAUTHIER L.",
+      "email": "lgauthier@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "igerardy@he2b.be",
+      "nom": "GERARDY I.",
+      "email": "igerardy@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "rgiot@he2b.be",
+      "nom": "GIOT R.",
+      "email": "rgiot@he2b.be",
+      "total_heures": 86
+    },
+    {
+      "id": "sgobiet@he2b.be",
+      "nom": "GOBIET S.",
+      "email": "sgobiet@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "lgrevillot@he2b.be",
+      "nom": "GREVILLOT L.",
+      "email": "lgrevillot@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "dgrobet@he2b.be",
+      "nom": "GROBET D.",
+      "email": "dgrobet@he2b.be",
+      "total_heures": 64
+    },
+    {
+      "id": "mguerchaft@he2b.be",
+      "nom": "GUERCHAFT M.",
+      "email": "mguerchaft@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "fhumblet@he2b.be",
+      "nom": "HUMBLET F.",
+      "email": "fhumblet@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "shuraux@he2b.be",
+      "nom": "HURAUX S.",
+      "email": "shuraux@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "jwouters@he2b.be",
+      "nom": "J. Wouters",
+      "email": "jwouters@he2b.be",
+      "total_heures": 48
+    },
+    {
+      "id": "gjacobs@he2b.be",
+      "nom": "JACOBS G.",
+      "email": "gjacobs@he2b.be",
+      "total_heures": 72
+    },
+    {
+      "id": "njeurissen@he2b.be",
+      "nom": "JEURISSEN N.",
+      "email": "njeurissen@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "yjourani@he2b.be",
+      "nom": "JOURANI Y.",
+      "email": "yjourani@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "bkilundu@he2b.be",
+      "nom": "KILUNDU B.",
+      "email": "bkilundu@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "glevaillant@he2b.be",
+      "nom": "LE VAILLANT G.",
+      "email": "glevaillant@he2b.be",
+      "total_heures": 126
+    },
+    {
+      "id": "eleboutte@he2b.be",
+      "nom": "LEBOUTTE E.",
+      "email": "eleboutte@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "hlevillain@he2b.be",
+      "nom": "LEVILLAIN H.",
+      "email": "hlevillain@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "clicour@he2b.be",
+      "nom": "LICOUR C.",
+      "email": "clicour@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "cmartens@he2b.be",
+      "nom": "MARTENS C.",
+      "email": "cmartens@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "amokhtari@he2b.be",
+      "nom": "MOKHTARI A.",
+      "email": "amokhtari@he2b.be",
+      "total_heures": 24
+    },
+    {
+      "id": "lmusette@he2b.be",
+      "nom": "MUSETTE L.",
+      "email": "lmusette@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "nnzuamokiabanguka@he2b.be",
+      "nom": "NZUAMO-KIABANGUKA N.",
+      "email": "nnzuamokiabanguka@he2b.be",
+      "total_heures": 44
+    },
+    {
+      "id": "rolivier@he2b.be",
+      "nom": "OLIVIER R.",
+      "email": "rolivier@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "lopsomer@he2b.be",
+      "nom": "OPSOMER L.",
+      "email": "lopsomer@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "youalmakran@he2b.be",
+      "nom": "OUALMAKRAN Y.",
+      "email": "youalmakran@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "apeeters@he2b.be",
+      "nom": "PEETERS A.",
+      "email": "apeeters@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "mpiette@he2b.be",
+      "nom": "PIETTE M.",
+      "email": "mpiette@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "kpintoalmeida@he2b.be",
+      "nom": "PINTO ALMEIDA K.",
+      "email": "kpintoalmeida@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "epoket@he2b.be",
+      "nom": "POKET E.",
+      "email": "epoket@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "arachidi@he2b.be",
+      "nom": "RACHIDI A.",
+      "email": "arachidi@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "mrasquin@he2b.be",
+      "nom": "RASQUIN M.",
+      "email": "mrasquin@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "breniers@he2b.be",
+      "nom": "RENIERS B.",
+      "email": "breniers@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "crion@he2b.be",
+      "nom": "RION C.",
+      "email": "crion@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "srodrigues@he2b.be",
+      "nom": "RODRIGUES S.",
+      "email": "srodrigues@he2b.be",
+      "total_heures": 44
+    },
+    {
+      "id": "jtapfuh@he2b.be",
+      "nom": "TAPFUH J.",
+      "email": "jtapfuh@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "ateleseizzi@he2b.be",
+      "nom": "TELESE IZZI A.",
+      "email": "ateleseizzi@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "rtoro@he2b.be",
+      "nom": "TORO R.",
+      "email": "rtoro@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "gvansimaeys@he2b.be",
+      "nom": "VAN SIMAEYS G.",
+      "email": "gvansimaeys@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "avanbever@he2b.be",
+      "nom": "VANBEVER A.",
+      "email": "avanbever@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "avanderschuren@he2b.be",
+      "nom": "VANDERSCHUREN A.",
+      "email": "avanderschuren@he2b.be",
+      "total_heures": 0
+    },
+    {
+      "id": "iwindal@he2b.be",
+      "nom": "WINDAL I.",
+      "email": "iwindal@he2b.be",
+      "total_heures": 0
+    }
+  ],
+  "aa": [
+    {
+      "code": "1ZZ0201",
+      "intitule": "Mathématiques 1",
+      "heures_prevues": 36
+    },
+    {
+      "code": "1ZZ0202",
+      "intitule": "Exercices de mathématiques 1",
+      "heures_prevues": 36
+    },
+    {
+      "code": "1ZZ0301",
+      "intitule": "Mécanique rationnelle 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ0302",
+      "intitule": "Exercices de mécanique 1",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ0303",
+      "intitule": "Science des matériaux 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ0701",
+      "intitule": "Mathématiques 2",
+      "heures_prevues": 36
+    },
+    {
+      "code": "1ZZ0702",
+      "intitule": "Exercices de mathématiques 2",
+      "heures_prevues": 36
+    },
+    {
+      "code": "1ZZ1201",
+      "intitule": "Chimie 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ1301",
+      "intitule": "Technologie de fabrication",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ1302",
+      "intitule": "Dessin scientifique & technique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ1401",
+      "intitule": "Chimie 2",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ1402",
+      "intitule": "Exercices de chimie",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ1403",
+      "intitule": "Laboratoire de chimie",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ1601",
+      "intitule": "Physique du projet",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ1602",
+      "intitule": "Méthodologie appliquée au projet",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ1603",
+      "intitule": "Mécanique appliquée au projet",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ1604",
+      "intitule": "Informatique appliquée au projet",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2101",
+      "intitule": "Anglais",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ2201",
+      "intitule": "Urgence écologique",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2202",
+      "intitule": "Perturbation des cycles biogéochimiques",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2302",
+      "intitule": "Connaissances fondamentales en chimie",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2303",
+      "intitule": "Connaissances fondamentales en électricité",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2304",
+      "intitule": "Connaissances fondamentales en mathématiques",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2401",
+      "intitule": "Electricité 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ2402",
+      "intitule": "Exercices d'électricité",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2403",
+      "intitule": "Laboratoire d'électricité 1",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2501",
+      "intitule": "Mécanique rationnelle 2",
+      "heures_prevues": 48
+    },
+    {
+      "code": "1ZZ2502",
+      "intitule": "Exercices de mécanique 2",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ2601",
+      "intitule": "Physique générale",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ2602",
+      "intitule": "Exercices de physique générale",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2701",
+      "intitule": "Introduction à la conception assistée par ordinateur (CAO)",
+      "heures_prevues": 24
+    },
+    {
+      "code": "1ZZ2702",
+      "intitule": "Laboratoire d'introduction à l'électronique et à l'informatique",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2901",
+      "intitule": "Bases de la méthodologie scientifique et mathématique",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2902",
+      "intitule": "Méthodologie algorithmique",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2903",
+      "intitule": "Méthodologie de l'apprentissage",
+      "heures_prevues": 12
+    },
+    {
+      "code": "1ZZ2904",
+      "intitule": "Outils informatiques et intelligence artificielle",
+      "heures_prevues": 12
+    },
+    {
+      "code": "2CH0103",
+      "intitule": "Chimie organique 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2CH0104",
+      "intitule": "Génie chimique 1",
+      "heures_prevues": 36
+    },
+    {
+      "code": "2EM0101",
+      "intitule": "Conception Assistée par Ordinateur (CAO)",
+      "heures_prevues": 60
+    },
+    {
+      "code": "2EM0102",
+      "intitule": "Compléments de mécanique & d'aéronautique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "2GE0101",
+      "intitule": "Administration système (*)",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2GE0102",
+      "intitule": "Electricité industrielle & résidentielle (*)",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2GE0103",
+      "intitule": "Informatique appliquée",
+      "heures_prevues": 36
+    },
+    {
+      "code": "2GE0104",
+      "intitule": "Simulation de systèmes électriques & électroniques",
+      "heures_prevues": 36
+    },
+    {
+      "code": "2GT0101",
+      "intitule": "Chimie appliquée au nucléaire 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2GT0102",
+      "intitule": "Physique des ondes électromagnétiques",
+      "heures_prevues": 36
+    },
+    {
+      "code": "2GT0401",
+      "intitule": "Introduction à la physique nucléaire",
+      "heures_prevues": 12
+    },
+    {
+      "code": "2ZZ0301",
+      "intitule": "Mathématiques 3",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ0901",
+      "intitule": "Mathématiques 4",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ1001",
+      "intitule": "Mécanique des fluides",
+      "heures_prevues": 36
+    },
+    {
+      "code": "2ZZ1002",
+      "intitule": "Exercices de mécanique des fluides",
+      "heures_prevues": 12
+    },
+    {
+      "code": "2ZZ1003",
+      "intitule": "Laboratoire de mécanique des fluides",
+      "heures_prevues": 12
+    },
+    {
+      "code": "2ZZ1201",
+      "intitule": "Electricité 2",
+      "heures_prevues": 48
+    },
+    {
+      "code": "2ZZ1202",
+      "intitule": "Laboratoire d'électricité 2",
+      "heures_prevues": 12
+    },
+    {
+      "code": "2ZZ1401",
+      "intitule": "Introduction à la mécanique des milieux continus",
+      "heures_prevues": 12
+    },
+    {
+      "code": "2ZZ1402",
+      "intitule": "Thermodynamique générale",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ1403",
+      "intitule": "Résistance des matériaux",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ1501",
+      "intitule": "Laboratoire d'électronique numérique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ1502",
+      "intitule": "Laboratoire de techniques informatiques 2",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ1603",
+      "intitule": "Atelier de mécanique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ2101",
+      "intitule": "Chimie & industrie",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ2301",
+      "intitule": "Electronique numérique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "2ZZ2302",
+      "intitule": "Techniques informatiques 1",
+      "heures_prevues": 12
+    },
+    {
+      "code": "2ZZ2303",
+      "intitule": "Laboratoire de techniques informatiques 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ2401",
+      "intitule": "Gestion sociale, économique & financière",
+      "heures_prevues": 48
+    },
+    {
+      "code": "2ZZ2501",
+      "intitule": "Biologie & environnement",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ2502",
+      "intitule": "Défi climatique",
+      "heures_prevues": 12
+    },
+    {
+      "code": "2ZZ2601",
+      "intitule": "Physique ondulatoire",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ2602",
+      "intitule": "Exercices & laboratoire de physique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ2701",
+      "intitule": "Science des matériaux 2",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ2702",
+      "intitule": "Exercices de calcul des structures",
+      "heures_prevues": 24
+    },
+    {
+      "code": "2ZZ2901",
+      "intitule": "Communication scientifique & technique",
+      "heures_prevues": 12
+    },
+    {
+      "code": "2ZZ2902",
+      "intitule": "Méthodologie scientifique",
+      "heures_prevues": 12
+    },
+    {
+      "code": "2ZZ2903",
+      "intitule": "Statistique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3CH0701",
+      "intitule": "Activités d'immersion en entreprise",
+      "heures_prevues": 0
+    },
+    {
+      "code": "3CH0702",
+      "intitule": "Projets, bureau d'études, séminaires",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3CH0801",
+      "intitule": "Chimie analytique 1",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3CH0802",
+      "intitule": "Exercices de chimie analytique 1",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3CH0803",
+      "intitule": "Laboratoire de chimie analytique 1",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3CH0804",
+      "intitule": "Validation & qualité",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3CH1201",
+      "intitule": "Génie chimique 2 & thermochimie",
+      "heures_prevues": 48
+    },
+    {
+      "code": "3CH1301",
+      "intitule": "Biochimie",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3CH1302",
+      "intitule": "Cinétiques chimique et enzymatique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3CH1401",
+      "intitule": "Chimie organique 2",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3CH1402",
+      "intitule": "Exercices de chimie organique",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3CH1403",
+      "intitule": "Laboratoire de chimie organique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3EM0501",
+      "intitule": "Mécanique & thermodynamique appliquées 2",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3EM0502",
+      "intitule": "Laboratoire de mécanique & thermodynamique appliquées 2",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3EM0801",
+      "intitule": "Activités d'immersion en entreprise",
+      "heures_prevues": 0
+    },
+    {
+      "code": "3EM0802",
+      "intitule": "Projets, bureau d'études, séminaires",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3EM0902",
+      "intitule": "Atelier de mécanique & de métrologie",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3EM1201",
+      "intitule": "Compléments de calcul des structures",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3EM1202",
+      "intitule": "Dimensionnement des organes de machine 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3EM1301",
+      "intitule": "Compléments de science des matériaux",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3EM1302",
+      "intitule": "Laboratoire de matériaux & structures",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3GE0401",
+      "intitule": "Réseaux & systèmes informatiques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3GE0402",
+      "intitule": "Laboratoire de réseaux & systèmes informatiques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3GE0601",
+      "intitule": "Techniques de mesures industrielles",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3GE0602",
+      "intitule": "Laboratoire de techniques de mesures industrielles",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3GE0801",
+      "intitule": "Activités d'immersion en entreprise",
+      "heures_prevues": 0
+    },
+    {
+      "code": "3GE0802",
+      "intitule": "Projets, bureau d'études, séminaires",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3GE0902",
+      "intitule": "Laboratoire d’électronique 2",
+      "heures_prevues": 48
+    },
+    {
+      "code": "3GE1001",
+      "intitule": "Traitement de l’information",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3GE1002",
+      "intitule": "Laboratoire de traitement de l’information",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3GE1101",
+      "intitule": "Théorie des circuits",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3GE1102",
+      "intitule": "Laboratoire d’électronique 2",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3GE1103",
+      "intitule": "Laboratoire d’électronique appliquée",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3GE1104",
+      "intitule": "Electronique de puissance",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3GT0801",
+      "intitule": "Activités d’immersion en entreprise",
+      "heures_prevues": 0
+    },
+    {
+      "code": "3GT0802",
+      "intitule": "Projets, bureau d'études, séminaires",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3GT1102",
+      "intitule": "Chimie appliquée au nucléaire 2",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3GT1103",
+      "intitule": "Laboratoire de chimie appliquée au nucléaire",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3GT1501",
+      "intitule": "Physiques moderne et quantique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3GT1502",
+      "intitule": "Complément de mathématiques",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3GT1503",
+      "intitule": "Physique des lasers",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3GT1601",
+      "intitule": "Sécurité générale",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3GT1701",
+      "intitule": "Physique nucléaire, interactions & détection",
+      "heures_prevues": 48
+    },
+    {
+      "code": "3GT1702",
+      "intitule": "Laboratoire de physique nucléaire & radiophysique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3GT1703",
+      "intitule": "Eléments de physique du solide",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3YY0101",
+      "intitule": "Instrumentation électronique",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3YY0102",
+      "intitule": "Laboratoire d'instrumentation électronique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3YY0501",
+      "intitule": "Mécanique & thermodynamique appliquées 2",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3ZZ0301",
+      "intitule": "Mécanique & thermodynamique appliquées 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3ZZ0302",
+      "intitule": "Exercices de mécanique &  thermodynamique appliquées",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3ZZ0303",
+      "intitule": "Laboratoire de mécanique &  thermodynamique appliquées 1",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3ZZ0401",
+      "intitule": "Electronique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3ZZ0403",
+      "intitule": "Laboratoire d'électronique 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3ZZ0404",
+      "intitule": "Laboratoire de techniques informatiques 3",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3ZZ0601",
+      "intitule": "Automatique de base",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3ZZ0602",
+      "intitule": "Laboratoire d’automatique de base",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3ZZ1001",
+      "intitule": "Electrotechnique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "3ZZ1002",
+      "intitule": "Laboratoire d’électrotechnique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3ZZ1101",
+      "intitule": "Energies vertes: énergies renouvelables",
+      "heures_prevues": 24
+    },
+    {
+      "code": "3ZZ1102",
+      "intitule": "Energies vertes: énergie nucléaire",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3ZZ1103",
+      "intitule": "Gestion des énergies",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3ZZ1104",
+      "intitule": "Enjeux des énergies fossiles",
+      "heures_prevues": 12
+    },
+    {
+      "code": "3ZZ1105",
+      "intitule": "Enjeux de l'utilisation des ressources",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4CH0901",
+      "intitule": "Mathématiques",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4CH1001",
+      "intitule": "Chimie analytique 2",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4CH1002",
+      "intitule": "Exercices de chimie analytique 2",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4CH1003",
+      "intitule": "Applications des rayons X à l'analyse",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4CH1101",
+      "intitule": "Chimie atomique & moléculaire",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4CH1102",
+      "intitule": "Exercices de chimie atomique & moléculaire",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4CH1201",
+      "intitule": "Corrosion",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4CH1202",
+      "intitule": "Laboratoire de corrosion",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4CH1203",
+      "intitule": "Traitement des eaux",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4CH1204",
+      "intitule": "Laboratoire de traitement des eaux",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4CH1301",
+      "intitule": "Laboratoire d'analyse & qualité",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4CH1401",
+      "intitule": "Analyse structurale",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4CH1402",
+      "intitule": "Exercices d'analyse structurale",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4CH1601",
+      "intitule": "Chimie industrielle 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4CH1602",
+      "intitule": "Laboratoire de régulation industrielle",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4CH1701",
+      "intitule": "Génie chimique 3",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4CH1702",
+      "intitule": "Laboratoire de génie chimique",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4CH1801",
+      "intitule": "Projets, bureau d'études, séminaires",
+      "heures_prevues": 60
+    },
+    {
+      "code": "4CH2401",
+      "intitule": "Laboratoire de chimie analytique 2",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4CH2402",
+      "intitule": "Laboratoire de synthèse organique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4CH2601",
+      "intitule": "Polymères & industrie",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4CH2602",
+      "intitule": "Laboratoire de polymères",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4EL0601",
+      "intitule": "Electronique de puissance",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EL0602",
+      "intitule": "Laboratoire d'électronique de puissance",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4EL0701",
+      "intitule": "Machines électriques",
+      "heures_prevues": 60
+    },
+    {
+      "code": "4EL0702",
+      "intitule": "Laboratoire de machines électriques",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4EL0801",
+      "intitule": "Mathématiques",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4EL1101",
+      "intitule": "Commande numérique des processus industriels",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EL1201",
+      "intitule": "Automates programmables",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EL1202",
+      "intitule": "Micro PLC (Programmable Logic Controller)",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EL1301",
+      "intitule": "Automatique avancée",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EL1302",
+      "intitule": "Laboratoire d'automatique avancée",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EL1401",
+      "intitule": "Projets, bureau d'études, séminaires",
+      "heures_prevues": 60
+    },
+    {
+      "code": "4EL1901",
+      "intitule": "Sécurité et mise en œuvre des installations électriques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EL1902",
+      "intitule": "Ingénierie & sobriété énergétique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4EL1903",
+      "intitule": "Laboratoire de mesures énergétiques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EL2101",
+      "intitule": "Technologie électrique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4EL2102",
+      "intitule": "Compléments de technologie",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4EL2103",
+      "intitule": "Exercices de technologie",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4EL2104",
+      "intitule": "Sécurité machine",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4EL2201",
+      "intitule": "Fondamentaux des réseaux électriques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EL2202",
+      "intitule": "Compléments de réseaux électriques",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4EN0301",
+      "intitule": "Circuits logiques programmables",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN0302",
+      "intitule": "Microcontrôleurs",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN0303",
+      "intitule": "Objets connectés",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN0304",
+      "intitule": "Programmation des systèmes embarqués",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN0402",
+      "intitule": "Laboratoire d’automatique avancée",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4EN0601",
+      "intitule": "Electronique de puissance",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN0602",
+      "intitule": "Laboratoire d'électronique de puissance",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN0801",
+      "intitule": "Projets, bureau d'études, séminaires",
+      "heures_prevues": 60
+    },
+    {
+      "code": "4EN0901",
+      "intitule": "Propagation guidée & rayonnement",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4EN0902",
+      "intitule": "Systèmes de communication",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN1301",
+      "intitule": "Electronique analogique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4EN1302",
+      "intitule": "Laboratoire d'électronique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4EN1303",
+      "intitule": "Simulation de circuits électroniques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN1501",
+      "intitule": "Mathématiques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN1601",
+      "intitule": "Prototypage industriel",
+      "heures_prevues": 84
+    },
+    {
+      "code": "4EN1602",
+      "intitule": "Conception & analyse de schémas",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN1701",
+      "intitule": "Mesure, acquisition & traitement de signaux",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN1702",
+      "intitule": "Electronique appliquée",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4EN1703",
+      "intitule": "Technologie & conception de circuits électroniques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4IN0101",
+      "intitule": "Architecture des réseaux",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4IN0102",
+      "intitule": "Cryptographie",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4IN0103",
+      "intitule": "Protocoles de routage",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4IN0104",
+      "intitule": "Cybersecurité",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4IN0501",
+      "intitule": "Ergonomie des logiciels",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4IN0502",
+      "intitule": "Gestion de processus",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4IN0503",
+      "intitule": "Gestion de projets informatiques",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4IN0504",
+      "intitule": "Outils & méthodes d'ingénierie logicielle",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4IN0505",
+      "intitule": "Exercices d'ingénierie logicielle",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4IN0701",
+      "intitule": "Projets, bureau d'études, séminaires",
+      "heures_prevues": 60
+    },
+    {
+      "code": "4IN1001",
+      "intitule": "Echange de données",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4IN1002",
+      "intitule": "Systèmes de gestion de bases de données",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4IN1101",
+      "intitule": "Mathématiques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4IN1201",
+      "intitule": "Administration centralisée des systèmes",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4IN1202",
+      "intitule": "Systèmes open source (libres)",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4IN1203",
+      "intitule": "Virtualisation",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4IN1301",
+      "intitule": "Analyse & visualisation de données",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4IN1302",
+      "intitule": "Intelligence articifielle",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4IN1401",
+      "intitule": "Algorithmique & structures de données",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4IN1402",
+      "intitule": "Développement d'applications réseaux",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4IN1403",
+      "intitule": "Techniques de programmation",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4MA0201",
+      "intitule": "Matériaux composites",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4MA0301",
+      "intitule": "Aircraft Structures (structures aéronautiques)",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4MA0401",
+      "intitule": "Aéronautique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4MA0402",
+      "intitule": "Projet de conception d'avion",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4MA0403",
+      "intitule": "Propulsion aérospatiale",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4MC0201",
+      "intitule": "Mathématiques",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4MC0601",
+      "intitule": "Construction industrielle",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4MC0602",
+      "intitule": "Corrosion & dégradation des matériaux",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4MC0603",
+      "intitule": "Laboratoire de technologie des matériaux 1",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4MC0801",
+      "intitule": "Projets, bureau d'études, séminaires",
+      "heures_prevues": 60
+    },
+    {
+      "code": "4MC0901",
+      "intitule": "Méthodologie de la conception",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4MC0902",
+      "intitule": "Sélection des matériaux",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4MC0903",
+      "intitule": "Conception, mise à forme & fabrication",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4MC1301",
+      "intitule": "Dimensionnement des organes de machine 2",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4MC1302",
+      "intitule": "CAO mécanique avancée",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4MC1401",
+      "intitule": "Pratique d'atelier mécanique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4MC1501",
+      "intitule": "Analyse & organisation des procédés industriels",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4MC1502",
+      "intitule": "Maintenance industrielle",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4MC1503",
+      "intitule": "Laboratoire d'automates programmables",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4MC1504",
+      "intitule": "Installations électriques industrielles",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4MC1601",
+      "intitule": "Méthode des éléments finis",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4MC1602",
+      "intitule": "Méthode des différences finies",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4MC1701",
+      "intitule": "Thermique industrielle",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4MC1702",
+      "intitule": "Compléments de thermique industrielle",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4ME0301",
+      "intitule": "Machines électriques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN0901",
+      "intitule": "Projets, bureau d'études, séminaires",
+      "heures_prevues": 60
+    },
+    {
+      "code": "4PN1102",
+      "intitule": "Matériaux nucléaires",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4PN1103",
+      "intitule": "Laboratoire de matériaux nucléaires",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4PN1201",
+      "intitule": "Analyse de données",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4PN1202",
+      "intitule": "Métrologie nucléaire",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN1203",
+      "intitule": "Laboratoire de mesures nucléaires",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4PN1301",
+      "intitule": "Dosimétrie",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4PN1302",
+      "intitule": "Laboratoire de dosimétrie",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4PN1303",
+      "intitule": "Technologie et qualité en radiologie et radiothérapie",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN1403",
+      "intitule": "Simulations Monte Carlo en neutronique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN1501",
+      "intitule": "Mathématiques",
+      "heures_prevues": 48
+    },
+    {
+      "code": "4PN1601",
+      "intitule": "Principes physiques de l'imagerie par résonance magnétique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "4PN1603",
+      "intitule": "Technologie & qualité en médecine nucléaire",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN1604",
+      "intitule": "Simulations Monte Carlo",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN1701",
+      "intitule": "Radiopharmaceutiques",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4PN1702",
+      "intitule": "Radiochimie environnementale & industrielle",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN1704",
+      "intitule": "Laboratoire de radiochimie & radioprotection",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN2701",
+      "intitule": "Introduction aux simulations Monte Carlo",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN2801",
+      "intitule": "Accélérateurs de particules",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN2802",
+      "intitule": "Hadron & protonthérapie",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN2901",
+      "intitule": "Radiobiologie & microdosimétrie",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4PN2902",
+      "intitule": "Radioprotection",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN2903",
+      "intitule": "Gestion des déchets radioactifs",
+      "heures_prevues": 12
+    },
+    {
+      "code": "4PN3201",
+      "intitule": "Physique des réacteurs",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4PN3202",
+      "intitule": "Thermohydraulique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4ZZ0202",
+      "intitule": "Communication & langue",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4ZZ0203",
+      "intitule": "Gestion de projets, qualité & amélioration continue",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4ZZ0401",
+      "intitule": "Analyse du cycle de vie",
+      "heures_prevues": 24
+    },
+    {
+      "code": "4ZZ0402",
+      "intitule": "Ecoconception et économie circulaire",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5CH0301",
+      "intitule": "Environnement & développement durable",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5CH0302",
+      "intitule": "Projets, bureau d’études, séminaires",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5CH0501",
+      "intitule": "Radiochimie environnementale",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5CH0502",
+      "intitule": "Laboratoire de radiochimie",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5CH0503",
+      "intitule": "Radioprotection",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5CH0601",
+      "intitule": "Stage",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5CH0602",
+      "intitule": "Travail de fin d'études",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5CH0701",
+      "intitule": "Biochimie & microbiochimie",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5CH0702",
+      "intitule": "Laboratoire de biochimie",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5CH0703",
+      "intitule": "Chimie verte & chimie des substances renouvelables",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5CH0704",
+      "intitule": "Procédés biotechnologiques",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5CH0801",
+      "intitule": "Chimie industrielle 2",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5CH0802",
+      "intitule": "Matériaux polymères",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5CH0901",
+      "intitule": "Procédés & modélisation",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5CH0902",
+      "intitule": "Laboratoire de procédés & modélisation",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5CH0903",
+      "intitule": "Exercices de génie chimique",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5EL0201",
+      "intitule": "Communications industrielles",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5EL0202",
+      "intitule": "Laboratoire de communications industrielles",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5EL0501",
+      "intitule": "Stage",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5EL0502",
+      "intitule": "Travail de fin d'études",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5EL0901",
+      "intitule": "Projets, bureau d'études, séminaires",
+      "heures_prevues": 48
+    },
+    {
+      "code": "5EL1401",
+      "intitule": "Energie intelligente (Smart Energy)",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5EL1402",
+      "intitule": "Commandes numériques avancées des processus",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5EL1601",
+      "intitule": "Applications novatrices en électricité",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5EL1602",
+      "intitule": "Conception & mise en œuvre de systèmes novateurs",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5EL1603",
+      "intitule": "Laboratoire d'applications de l'électricité",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5EL1702",
+      "intitule": "Variateurs de vitesse",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5EL1703",
+      "intitule": "Exercices approfondis sur les variateurs",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5EL1801",
+      "intitule": "Etude approfondie des réseaux électriques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5EN0501",
+      "intitule": "Stage",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5EN0502",
+      "intitule": "Travail de fin d'études",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5EN0701",
+      "intitule": "Intégration industrielle",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5EN0702",
+      "intitule": "Protocoles de communications",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5EN0703",
+      "intitule": "Réseaux locaux industriels & bus de terrain",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5EN0801",
+      "intitule": "Mécatronique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5EN0802",
+      "intitule": "Programmation de systèmes robotiques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5EN0901",
+      "intitule": "Systèmes temps réels",
+      "heures_prevues": 84
+    },
+    {
+      "code": "5EN0902",
+      "intitule": "Internet des Objets (IoT)",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5EN1001",
+      "intitule": "Radiocommunications",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5EN1002",
+      "intitule": "Laboratoire de modulation",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5EN1003",
+      "intitule": "Laboratoire de télécommunications optiques",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5IN0201",
+      "intitule": "Machine learning & optimisation",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5IN0202",
+      "intitule": "Outils de développement 3D",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5IN0203",
+      "intitule": "Réalité mixte",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5IN0401",
+      "intitule": "Stage",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5IN0402",
+      "intitule": "Travail de fin d'études",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5IN0601",
+      "intitule": "Optimisation GPU",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5IN0602",
+      "intitule": "Traitement de sons & d'images",
+      "heures_prevues": 48
+    },
+    {
+      "code": "5IN0702",
+      "intitule": "Déploiement d’applications en entreprise",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5IN0704",
+      "intitule": "Technologies web & mobiles",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5IN0801",
+      "intitule": "Deep learning",
+      "heures_prevues": 48
+    },
+    {
+      "code": "5MA0201",
+      "intitule": "Conception & Fabrication Assistées par Ordinateur (CFAO)",
+      "heures_prevues": 84
+    },
+    {
+      "code": "5MA0301",
+      "intitule": "Projet de spécialité",
+      "heures_prevues": 48
+    },
+    {
+      "code": "5MA0401",
+      "intitule": "Aérodynamique",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5MA0402",
+      "intitule": "Aérodynamique appliquée",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5MC0201",
+      "intitule": "Stage",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5MC0202",
+      "intitule": "Travail de fin d'études",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5MC0401",
+      "intitule": "Mécanique analytique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5MC0402",
+      "intitule": "Laboratoire de mécanique analytique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5MC0501",
+      "intitule": "HVAC (Heating, Ventilation, Air Conditioning)",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5MC0502",
+      "intitule": "Performances Energétiques des Bâtiments",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5MC0503",
+      "intitule": "Applications de l'HVAC",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5ME0203",
+      "intitule": "Compléments de commande & de pneumatique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5ME0601",
+      "intitule": "Laboratoire de machines électriques",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5ME0701",
+      "intitule": "Laboratoire d'électronique de puissance",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5PN0401",
+      "intitule": "Radioécologie",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5PN0501",
+      "intitule": "Stage",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5PN0502",
+      "intitule": "Travail de fin d'études",
+      "heures_prevues": 0
+    },
+    {
+      "code": "5PN0901",
+      "intitule": "Cours spécialisés à option",
+      "heures_prevues": 72
+    },
+    {
+      "code": "5PN1201",
+      "intitule": "Applications industrielles des rayonnements 1",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5PN1202",
+      "intitule": "Applications industrielles des rayonnements 2",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5PN1301",
+      "intitule": "Démantèlement d'installations nucléaires",
+      "heures_prevues": 36
+    },
+    {
+      "code": "5PN1302",
+      "intitule": "Sûreté des centrales nucléaires",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5PN1303",
+      "intitule": "Génie nucléaire appliqué",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5PN1401",
+      "intitule": "Génie nucléaire avancé",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5PN1501",
+      "intitule": "Traitements en imagerie médicale",
+      "heures_prevues": 12
+    },
+    {
+      "code": "5PN1502",
+      "intitule": "Applications médicales du machine learning",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5PN1503",
+      "intitule": "Dosimétrie médicale",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5ZZ0201",
+      "intitule": "Gestion entrepreneuriale",
+      "heures_prevues": 24
+    },
+    {
+      "code": "5ZZ0202",
+      "intitule": "Gestion des ressources humaines & positionnement professionnel",
+      "heures_prevues": 24
+    },
+    {
+      "code": "M1-ANG",
+      "intitule": "Anglais technique",
+      "heures_prevues": 24
+    },
+    {
+      "code": "M1-CHI",
+      "intitule": "Laboratoire de chimie",
+      "heures_prevues": 30
+    },
+    {
+      "code": "M1-RDM",
+      "intitule": "Résistance des matériaux",
+      "heures_prevues": 48
+    },
+    {
+      "code": "M2-ANT",
+      "intitule": "Antennes et propagation",
+      "heures_prevues": 36
+    },
+    {
+      "code": "M2-FPGA",
+      "intitule": "Conception FPGA",
+      "heures_prevues": 48
+    },
+    {
+      "code": "M2-GL",
+      "intitule": "Génie logiciel",
+      "heures_prevues": 48
+    },
+    {
+      "code": "M2-HF",
+      "intitule": "Électronique haute fréquence",
+      "heures_prevues": 60
+    },
+    {
+      "code": "M2-MOD",
+      "intitule": "Laboratoire de modulation",
+      "heures_prevues": 36
+    },
+    {
+      "code": "M2-RES",
+      "intitule": "Applications réseau",
+      "heures_prevues": 48
+    },
+    {
+      "code": "M2-SE",
+      "intitule": "Systèmes embarqués",
+      "heures_prevues": 60
+    },
+    {
+      "code": "M2-TI",
+      "intitule": "Traitement d'image",
+      "heures_prevues": 60
+    },
+    {
+      "code": "M2-TS",
+      "intitule": "Traitement du signal",
+      "heures_prevues": 48
+    }
+  ],
+  "groupes": [
+    {
+      "id": "1ZZ0201-G1",
+      "aa": "1ZZ0201",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ0202-G1",
+      "aa": "1ZZ0202",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ0301-G1",
+      "aa": "1ZZ0301",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ0302-G1",
+      "aa": "1ZZ0302",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ0303-G1",
+      "aa": "1ZZ0303",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ0701-G1",
+      "aa": "1ZZ0701",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ0702-G1",
+      "aa": "1ZZ0702",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ1201-G1",
+      "aa": "1ZZ1201",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ1301-G1",
+      "aa": "1ZZ1301",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ1302-G1",
+      "aa": "1ZZ1302",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ1401-G1",
+      "aa": "1ZZ1401",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ1402-G1",
+      "aa": "1ZZ1402",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ1403-G1",
+      "aa": "1ZZ1403",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ1601-G1",
+      "aa": "1ZZ1601",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ1602-G1",
+      "aa": "1ZZ1602",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ1603-G1",
+      "aa": "1ZZ1603",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ1604-G1",
+      "aa": "1ZZ1604",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2101-G1",
+      "aa": "1ZZ2101",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2201-G1",
+      "aa": "1ZZ2201",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2202-G1",
+      "aa": "1ZZ2202",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2302-G1",
+      "aa": "1ZZ2302",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2303-G1",
+      "aa": "1ZZ2303",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2304-G1",
+      "aa": "1ZZ2304",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2401-G1",
+      "aa": "1ZZ2401",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2402-G1",
+      "aa": "1ZZ2402",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2403-G1",
+      "aa": "1ZZ2403",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2501-G1",
+      "aa": "1ZZ2501",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2502-G1",
+      "aa": "1ZZ2502",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2601-G1",
+      "aa": "1ZZ2601",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2602-G1",
+      "aa": "1ZZ2602",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2701-G1",
+      "aa": "1ZZ2701",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2702-G1",
+      "aa": "1ZZ2702",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2901-G1",
+      "aa": "1ZZ2901",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2902-G1",
+      "aa": "1ZZ2902",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2903-G1",
+      "aa": "1ZZ2903",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "1ZZ2904-G1",
+      "aa": "1ZZ2904",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2CH0103-G1",
+      "aa": "2CH0103",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2CH0104-G1",
+      "aa": "2CH0104",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2EM0101-G1",
+      "aa": "2EM0101",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2EM0102-G1",
+      "aa": "2EM0102",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2GE0101-G1",
+      "aa": "2GE0101",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2GE0102-G1",
+      "aa": "2GE0102",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2GE0103-G1",
+      "aa": "2GE0103",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2GE0104-G1",
+      "aa": "2GE0104",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2GT0101-G1",
+      "aa": "2GT0101",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2GT0102-G1",
+      "aa": "2GT0102",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2GT0401-G1",
+      "aa": "2GT0401",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ0301-G1",
+      "aa": "2ZZ0301",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ0901-G1",
+      "aa": "2ZZ0901",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ1001-G1",
+      "aa": "2ZZ1001",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ1002-G1",
+      "aa": "2ZZ1002",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ1003-G1",
+      "aa": "2ZZ1003",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ1201-G1",
+      "aa": "2ZZ1201",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ1202-G1",
+      "aa": "2ZZ1202",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ1401-G1",
+      "aa": "2ZZ1401",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ1402-G1",
+      "aa": "2ZZ1402",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ1403-G1",
+      "aa": "2ZZ1403",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ1501-G1",
+      "aa": "2ZZ1501",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ1502-G1",
+      "aa": "2ZZ1502",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ1603-G1",
+      "aa": "2ZZ1603",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2101-G1",
+      "aa": "2ZZ2101",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2301-G1",
+      "aa": "2ZZ2301",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2302-G1",
+      "aa": "2ZZ2302",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2303-G1",
+      "aa": "2ZZ2303",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2401-G1",
+      "aa": "2ZZ2401",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2501-G1",
+      "aa": "2ZZ2501",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2502-G1",
+      "aa": "2ZZ2502",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2601-G1",
+      "aa": "2ZZ2601",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2602-G1",
+      "aa": "2ZZ2602",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2701-G1",
+      "aa": "2ZZ2701",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2702-G1",
+      "aa": "2ZZ2702",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2901-G1",
+      "aa": "2ZZ2901",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2902-G1",
+      "aa": "2ZZ2902",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "2ZZ2903-G1",
+      "aa": "2ZZ2903",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH0701-G1",
+      "aa": "3CH0701",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH0702-G1",
+      "aa": "3CH0702",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH0801-G1",
+      "aa": "3CH0801",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH0802-G1",
+      "aa": "3CH0802",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH0803-G1",
+      "aa": "3CH0803",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH0804-G1",
+      "aa": "3CH0804",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH1201-G1",
+      "aa": "3CH1201",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH1301-G1",
+      "aa": "3CH1301",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH1302-G1",
+      "aa": "3CH1302",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH1401-G1",
+      "aa": "3CH1401",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH1402-G1",
+      "aa": "3CH1402",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3CH1403-G1",
+      "aa": "3CH1403",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3EM0501-G1",
+      "aa": "3EM0501",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3EM0502-G1",
+      "aa": "3EM0502",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3EM0801-G1",
+      "aa": "3EM0801",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3EM0802-G1",
+      "aa": "3EM0802",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3EM0902-G1",
+      "aa": "3EM0902",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3EM1201-G1",
+      "aa": "3EM1201",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3EM1202-G1",
+      "aa": "3EM1202",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3EM1301-G1",
+      "aa": "3EM1301",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3EM1302-G1",
+      "aa": "3EM1302",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE0401-G1",
+      "aa": "3GE0401",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE0402-G1",
+      "aa": "3GE0402",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE0601-G1",
+      "aa": "3GE0601",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE0602-G1",
+      "aa": "3GE0602",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE0801-G1",
+      "aa": "3GE0801",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE0802-G1",
+      "aa": "3GE0802",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE0902-G1",
+      "aa": "3GE0902",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE1001-G1",
+      "aa": "3GE1001",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE1002-G1",
+      "aa": "3GE1002",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE1101-G1",
+      "aa": "3GE1101",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE1102-G1",
+      "aa": "3GE1102",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE1103-G1",
+      "aa": "3GE1103",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GE1104-G1",
+      "aa": "3GE1104",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique",
+        "Mécanique - ELME",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GT0801-G1",
+      "aa": "3GT0801",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GT0802-G1",
+      "aa": "3GT0802",
+      "nom": "Groupe 1",
+      "options": [],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GT1102-G1",
+      "aa": "3GT1102",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GT1103-G1",
+      "aa": "3GT1103",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GT1501-G1",
+      "aa": "3GT1501",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GT1502-G1",
+      "aa": "3GT1502",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GT1503-G1",
+      "aa": "3GT1503",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GT1601-G1",
+      "aa": "3GT1601",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GT1701-G1",
+      "aa": "3GT1701",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GT1702-G1",
+      "aa": "3GT1702",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3GT1703-G1",
+      "aa": "3GT1703",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3YY0101-G1",
+      "aa": "3YY0101",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3YY0102-G1",
+      "aa": "3YY0102",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3YY0501-G1",
+      "aa": "3YY0501",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ0301-G1",
+      "aa": "3ZZ0301",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ0302-G1",
+      "aa": "3ZZ0302",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ0303-G1",
+      "aa": "3ZZ0303",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ0401-G1",
+      "aa": "3ZZ0401",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ0403-G1",
+      "aa": "3ZZ0403",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ0404-G1",
+      "aa": "3ZZ0404",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ0601-G1",
+      "aa": "3ZZ0601",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ0602-G1",
+      "aa": "3ZZ0602",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ1001-G1",
+      "aa": "3ZZ1001",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ1002-G1",
+      "aa": "3ZZ1002",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ1101-G1",
+      "aa": "3ZZ1101",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ1102-G1",
+      "aa": "3ZZ1102",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ1103-G1",
+      "aa": "3ZZ1103",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ1104-G1",
+      "aa": "3ZZ1104",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "3ZZ1105-G1",
+      "aa": "3ZZ1105",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH0901-G1",
+      "aa": "4CH0901",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1001-G1",
+      "aa": "4CH1001",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1002-G1",
+      "aa": "4CH1002",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1003-G1",
+      "aa": "4CH1003",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1101-G1",
+      "aa": "4CH1101",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1102-G1",
+      "aa": "4CH1102",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1201-G1",
+      "aa": "4CH1201",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1202-G1",
+      "aa": "4CH1202",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1203-G1",
+      "aa": "4CH1203",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1204-G1",
+      "aa": "4CH1204",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1301-G1",
+      "aa": "4CH1301",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1401-G1",
+      "aa": "4CH1401",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1402-G1",
+      "aa": "4CH1402",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1601-G1",
+      "aa": "4CH1601",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1602-G1",
+      "aa": "4CH1602",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1701-G1",
+      "aa": "4CH1701",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1702-G1",
+      "aa": "4CH1702",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH1801-G1",
+      "aa": "4CH1801",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH2401-G1",
+      "aa": "4CH2401",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH2402-G1",
+      "aa": "4CH2402",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH2601-G1",
+      "aa": "4CH2601",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4CH2602-G1",
+      "aa": "4CH2602",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL0601-G1",
+      "aa": "4EL0601",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL0602-G1",
+      "aa": "4EL0602",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL0701-G1",
+      "aa": "4EL0701",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL0702-G1",
+      "aa": "4EL0702",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL0801-G1",
+      "aa": "4EL0801",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL1101-G1",
+      "aa": "4EL1101",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL1201-G1",
+      "aa": "4EL1201",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL1202-G1",
+      "aa": "4EL1202",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL1301-G1",
+      "aa": "4EL1301",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL1302-G1",
+      "aa": "4EL1302",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL1401-G1",
+      "aa": "4EL1401",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL1901-G1",
+      "aa": "4EL1901",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL1902-G1",
+      "aa": "4EL1902",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL1903-G1",
+      "aa": "4EL1903",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL2101-G1",
+      "aa": "4EL2101",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL2102-G1",
+      "aa": "4EL2102",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL2103-G1",
+      "aa": "4EL2103",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL2104-G1",
+      "aa": "4EL2104",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL2201-G1",
+      "aa": "4EL2201",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EL2202-G1",
+      "aa": "4EL2202",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN0301-G1",
+      "aa": "4EN0301",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN0302-G1",
+      "aa": "4EN0302",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN0303-G1",
+      "aa": "4EN0303",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN0304-G1",
+      "aa": "4EN0304",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN0402-G1",
+      "aa": "4EN0402",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN0601-G1",
+      "aa": "4EN0601",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN0602-G1",
+      "aa": "4EN0602",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN0801-G1",
+      "aa": "4EN0801",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN0901-G1",
+      "aa": "4EN0901",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN0902-G1",
+      "aa": "4EN0902",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN1301-G1",
+      "aa": "4EN1301",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN1302-G1",
+      "aa": "4EN1302",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN1303-G1",
+      "aa": "4EN1303",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN1501-G1",
+      "aa": "4EN1501",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN1601-G1",
+      "aa": "4EN1601",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN1602-G1",
+      "aa": "4EN1602",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN1701-G1",
+      "aa": "4EN1701",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN1702-G1",
+      "aa": "4EN1702",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4EN1703-G1",
+      "aa": "4EN1703",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN0101-G1",
+      "aa": "4IN0101",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN0102-G1",
+      "aa": "4IN0102",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN0103-G1",
+      "aa": "4IN0103",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN0104-G1",
+      "aa": "4IN0104",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN0501-G1",
+      "aa": "4IN0501",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN0502-G1",
+      "aa": "4IN0502",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN0503-G1",
+      "aa": "4IN0503",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN0504-G1",
+      "aa": "4IN0504",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN0505-G1",
+      "aa": "4IN0505",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN0701-G1",
+      "aa": "4IN0701",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN1001-G1",
+      "aa": "4IN1001",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN1002-G1",
+      "aa": "4IN1002",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN1101-G1",
+      "aa": "4IN1101",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN1201-G1",
+      "aa": "4IN1201",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN1202-G1",
+      "aa": "4IN1202",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN1203-G1",
+      "aa": "4IN1203",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN1301-G1",
+      "aa": "4IN1301",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN1302-G1",
+      "aa": "4IN1302",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN1401-G1",
+      "aa": "4IN1401",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN1402-G1",
+      "aa": "4IN1402",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4IN1403-G1",
+      "aa": "4IN1403",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MA0201-G1",
+      "aa": "4MA0201",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MA0301-G1",
+      "aa": "4MA0301",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MA0401-G1",
+      "aa": "4MA0401",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MA0402-G1",
+      "aa": "4MA0402",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MA0403-G1",
+      "aa": "4MA0403",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC0201-G1",
+      "aa": "4MC0201",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC0601-G1",
+      "aa": "4MC0601",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC0602-G1",
+      "aa": "4MC0602",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC0603-G1",
+      "aa": "4MC0603",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC0801-G1",
+      "aa": "4MC0801",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC0901-G1",
+      "aa": "4MC0901",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC0902-G1",
+      "aa": "4MC0902",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC0903-G1",
+      "aa": "4MC0903",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC1301-G1",
+      "aa": "4MC1301",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC1302-G1",
+      "aa": "4MC1302",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC1401-G1",
+      "aa": "4MC1401",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC1501-G1",
+      "aa": "4MC1501",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC1502-G1",
+      "aa": "4MC1502",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC1503-G1",
+      "aa": "4MC1503",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC1504-G1",
+      "aa": "4MC1504",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC1601-G1",
+      "aa": "4MC1601",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC1602-G1",
+      "aa": "4MC1602",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC1701-G1",
+      "aa": "4MC1701",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4MC1702-G1",
+      "aa": "4MC1702",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4ME0301-G1",
+      "aa": "4ME0301",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN0901-G1",
+      "aa": "4PN0901",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1102-G1",
+      "aa": "4PN1102",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1103-G1",
+      "aa": "4PN1103",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1201-G1",
+      "aa": "4PN1201",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1202-G1",
+      "aa": "4PN1202",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1203-G1",
+      "aa": "4PN1203",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1301-G1",
+      "aa": "4PN1301",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1302-G1",
+      "aa": "4PN1302",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1303-G1",
+      "aa": "4PN1303",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1403-G1",
+      "aa": "4PN1403",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1501-G1",
+      "aa": "4PN1501",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1601-G1",
+      "aa": "4PN1601",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1603-G1",
+      "aa": "4PN1603",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1604-G1",
+      "aa": "4PN1604",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1701-G1",
+      "aa": "4PN1701",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1702-G1",
+      "aa": "4PN1702",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN1704-G1",
+      "aa": "4PN1704",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN2701-G1",
+      "aa": "4PN2701",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN2801-G1",
+      "aa": "4PN2801",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN2802-G1",
+      "aa": "4PN2802",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN2901-G1",
+      "aa": "4PN2901",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN2902-G1",
+      "aa": "4PN2902",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN2903-G1",
+      "aa": "4PN2903",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN3201-G1",
+      "aa": "4PN3201",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4PN3202-G1",
+      "aa": "4PN3202",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4ZZ0202-G1",
+      "aa": "4ZZ0202",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Mécanique - GMAE",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4ZZ0203-G1",
+      "aa": "4ZZ0203",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Mécanique - GMAE",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4ZZ0401-G1",
+      "aa": "4ZZ0401",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Mécanique - GMAE",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "4ZZ0402-G1",
+      "aa": "4ZZ0402",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Mécanique - GMAE",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0301-G1",
+      "aa": "5CH0301",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0302-G1",
+      "aa": "5CH0302",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0501-G1",
+      "aa": "5CH0501",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0502-G1",
+      "aa": "5CH0502",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0503-G1",
+      "aa": "5CH0503",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0601-G1",
+      "aa": "5CH0601",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0602-G1",
+      "aa": "5CH0602",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0701-G1",
+      "aa": "5CH0701",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0702-G1",
+      "aa": "5CH0702",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0703-G1",
+      "aa": "5CH0703",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0704-G1",
+      "aa": "5CH0704",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0801-G1",
+      "aa": "5CH0801",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0802-G1",
+      "aa": "5CH0802",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0901-G1",
+      "aa": "5CH0901",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0902-G1",
+      "aa": "5CH0902",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5CH0903-G1",
+      "aa": "5CH0903",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL0201-G1",
+      "aa": "5EL0201",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL0202-G1",
+      "aa": "5EL0202",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL0501-G1",
+      "aa": "5EL0501",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL0502-G1",
+      "aa": "5EL0502",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL0901-G1",
+      "aa": "5EL0901",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL1401-G1",
+      "aa": "5EL1401",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL1402-G1",
+      "aa": "5EL1402",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL1601-G1",
+      "aa": "5EL1601",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL1602-G1",
+      "aa": "5EL1602",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL1603-G1",
+      "aa": "5EL1603",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL1702-G1",
+      "aa": "5EL1702",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL1703-G1",
+      "aa": "5EL1703",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EL1801-G1",
+      "aa": "5EL1801",
+      "nom": "Groupe 1",
+      "options": [
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN0501-G1",
+      "aa": "5EN0501",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN0502-G1",
+      "aa": "5EN0502",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN0701-G1",
+      "aa": "5EN0701",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN0702-G1",
+      "aa": "5EN0702",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN0703-G1",
+      "aa": "5EN0703",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN0801-G1",
+      "aa": "5EN0801",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN0802-G1",
+      "aa": "5EN0802",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN0901-G1",
+      "aa": "5EN0901",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN0902-G1",
+      "aa": "5EN0902",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN1001-G1",
+      "aa": "5EN1001",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN1002-G1",
+      "aa": "5EN1002",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5EN1003-G1",
+      "aa": "5EN1003",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5IN0201-G1",
+      "aa": "5IN0201",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5IN0202-G1",
+      "aa": "5IN0202",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5IN0203-G1",
+      "aa": "5IN0203",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5IN0401-G1",
+      "aa": "5IN0401",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5IN0402-G1",
+      "aa": "5IN0402",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5IN0601-G1",
+      "aa": "5IN0601",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5IN0602-G1",
+      "aa": "5IN0602",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5IN0702-G1",
+      "aa": "5IN0702",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5IN0704-G1",
+      "aa": "5IN0704",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5IN0801-G1",
+      "aa": "5IN0801",
+      "nom": "Groupe 1",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5MA0201-G1",
+      "aa": "5MA0201",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5MA0301-G1",
+      "aa": "5MA0301",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5MA0401-G1",
+      "aa": "5MA0401",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5MA0402-G1",
+      "aa": "5MA0402",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5MC0201-G1",
+      "aa": "5MC0201",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5MC0202-G1",
+      "aa": "5MC0202",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5MC0401-G1",
+      "aa": "5MC0401",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5MC0402-G1",
+      "aa": "5MC0402",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5MC0501-G1",
+      "aa": "5MC0501",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5MC0502-G1",
+      "aa": "5MC0502",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5MC0503-G1",
+      "aa": "5MC0503",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME",
+        "Mécanique - GMAE",
+        "Électricité"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5ME0203-G1",
+      "aa": "5ME0203",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5ME0601-G1",
+      "aa": "5ME0601",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5ME0701-G1",
+      "aa": "5ME0701",
+      "nom": "Groupe 1",
+      "options": [
+        "Mécanique - ELME"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN0401-G1",
+      "aa": "5PN0401",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN0501-G1",
+      "aa": "5PN0501",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN0502-G1",
+      "aa": "5PN0502",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN0901-G1",
+      "aa": "5PN0901",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN1201-G1",
+      "aa": "5PN1201",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN1202-G1",
+      "aa": "5PN1202",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN1301-G1",
+      "aa": "5PN1301",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN1302-G1",
+      "aa": "5PN1302",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN1303-G1",
+      "aa": "5PN1303",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN1401-G1",
+      "aa": "5PN1401",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN1501-G1",
+      "aa": "5PN1501",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN1502-G1",
+      "aa": "5PN1502",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5PN1503-G1",
+      "aa": "5PN1503",
+      "nom": "Groupe 1",
+      "options": [
+        "Physique nucléaire et médicale"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5ZZ0201-G1",
+      "aa": "5ZZ0201",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Mécanique - GMAE",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "5ZZ0202-G1",
+      "aa": "5ZZ0202",
+      "nom": "Groupe 1",
+      "options": [
+        "Chimie",
+        "Informatique",
+        "Mécanique - ELME",
+        "Mécanique - GMAE",
+        "Physique nucléaire et médicale",
+        "Électricité",
+        "Électronique"
+      ],
+      "heures_attribuees": 0,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M1-ANG-G1",
+      "aa": "M1-ANG",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 24,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M1-CHI-G1",
+      "aa": "M1-CHI",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 30,
+      "etat": "surplus",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M1-RDM-G1",
+      "aa": "M1-RDM",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 48,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M2-ANT-G1",
+      "aa": "M2-ANT",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 36,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M2-FPGA-G1",
+      "aa": "M2-FPGA",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique",
+        "Informatique"
+      ],
+      "heures_attribuees": 48,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M2-GL-G1",
+      "aa": "M2-GL",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 48,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M2-GL-G2",
+      "aa": "M2-GL",
+      "nom": "Groupe 2",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 48,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M2-HF-G1",
+      "aa": "M2-HF",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 36,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M2-MOD-G1",
+      "aa": "M2-MOD",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 24,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M2-RES-G1",
+      "aa": "M2-RES",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 30,
+      "etat": "manque",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M2-SE-G1",
+      "aa": "M2-SE",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 60,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M2-TI-G1",
+      "aa": "M2-TI",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 60,
+      "etat": "surplus",
+      "surplus_confirme": true
+    },
+    {
+      "id": "M2-TI-G2",
+      "aa": "M2-TI",
+      "nom": "Groupe 2",
+      "options": [
+        "Informatique"
+      ],
+      "heures_attribuees": 60,
+      "etat": "ok",
+      "surplus_confirme": false
+    },
+    {
+      "id": "M2-TS-G1",
+      "aa": "M2-TS",
+      "nom": "Groupe 1",
+      "options": [
+        "Électronique"
+      ],
+      "heures_attribuees": 48,
+      "etat": "ok",
+      "surplus_confirme": false
+    }
+  ],
+  "attributions": [
+    {
+      "groupe": "M1-ANG-G1",
+      "aa": "M1-ANG",
+      "intitule": "Anglais technique",
+      "enseignant": "amokhtari@he2b.be",
+      "heures": 24
+    },
+    {
+      "groupe": "M1-CHI-G1",
+      "aa": "M1-CHI",
+      "intitule": "Laboratoire de chimie",
+      "enseignant": "adegeest@he2b.be",
+      "heures": 30
+    },
+    {
+      "groupe": "M1-CHI-G1",
+      "aa": "M1-CHI",
+      "intitule": "Laboratoire de chimie",
+      "enseignant": "nnzuamokiabanguka@he2b.be",
+      "heures": 20
+    },
+    {
+      "groupe": "M1-RDM-G1",
+      "aa": "M1-RDM",
+      "intitule": "Résistance des matériaux",
+      "enseignant": "cfraipont@he2b.be",
+      "heures": 48
+    },
+    {
+      "groupe": "M2-ANT-G1",
+      "aa": "M2-ANT",
+      "intitule": "Antennes et propagation",
+      "enseignant": "gjacobs@he2b.be",
+      "heures": 36
+    },
+    {
+      "groupe": "M2-FPGA-G1",
+      "aa": "M2-FPGA",
+      "intitule": "Conception FPGA",
+      "enseignant": "dgrobet@he2b.be",
+      "heures": 24
+    },
+    {
+      "groupe": "M2-FPGA-G1",
+      "aa": "M2-FPGA",
+      "intitule": "Conception FPGA",
+      "enseignant": "srodrigues@he2b.be",
+      "heures": 24
+    },
+    {
+      "groupe": "M2-GL-G1",
+      "aa": "M2-GL",
+      "intitule": "Génie logiciel",
+      "enseignant": "rgiot@he2b.be",
+      "heures": 24
+    },
+    {
+      "groupe": "M2-GL-G1",
+      "aa": "M2-GL",
+      "intitule": "Génie logiciel",
+      "enseignant": "jwouters@he2b.be",
+      "heures": 24
+    },
+    {
+      "groupe": "M2-GL-G2",
+      "aa": "M2-GL",
+      "intitule": "Génie logiciel",
+      "enseignant": "jwouters@he2b.be",
+      "heures": 24
+    },
+    {
+      "groupe": "M2-GL-G2",
+      "aa": "M2-GL",
+      "intitule": "Génie logiciel",
+      "enseignant": "glevaillant@he2b.be",
+      "heures": 24
+    },
+    {
+      "groupe": "M2-HF-G1",
+      "aa": "M2-HF",
+      "intitule": "Électronique haute fréquence",
+      "enseignant": "gjacobs@he2b.be",
+      "heures": 36
+    },
+    {
+      "groupe": "M2-MOD-G1",
+      "aa": "M2-MOD",
+      "intitule": "Laboratoire de modulation",
+      "enseignant": "nnzuamokiabanguka@he2b.be",
+      "heures": 24
+    },
+    {
+      "groupe": "M2-RES-G1",
+      "aa": "M2-RES",
+      "intitule": "Applications réseau",
+      "enseignant": "rgiot@he2b.be",
+      "heures": 30
+    },
+    {
+      "groupe": "M2-SE-G1",
+      "aa": "M2-SE",
+      "intitule": "Systèmes embarqués",
+      "enseignant": "dgrobet@he2b.be",
+      "heures": 40
+    },
+    {
+      "groupe": "M2-SE-G1",
+      "aa": "M2-SE",
+      "intitule": "Systèmes embarqués",
+      "enseignant": "srodrigues@he2b.be",
+      "heures": 20
+    },
+    {
+      "groupe": "M2-TI-G1",
+      "aa": "M2-TI",
+      "intitule": "Traitement d'image",
+      "enseignant": "rgiot@he2b.be",
+      "heures": 20
+    },
+    {
+      "groupe": "M2-TI-G1",
+      "aa": "M2-TI",
+      "intitule": "Traitement d'image",
+      "enseignant": "glevaillant@he2b.be",
+      "heures": 54
+    },
+    {
+      "groupe": "M2-TI-G2",
+      "aa": "M2-TI",
+      "intitule": "Traitement d'image",
+      "enseignant": "rgiot@he2b.be",
+      "heures": 12
+    },
+    {
+      "groupe": "M2-TI-G2",
+      "aa": "M2-TI",
+      "intitule": "Traitement d'image",
+      "enseignant": "glevaillant@he2b.be",
+      "heures": 48
+    },
+    {
+      "groupe": "M2-TS-G1",
+      "aa": "M2-TS",
+      "intitule": "Traitement du signal",
+      "enseignant": "adegeest@he2b.be",
+      "heures": 48
+    }
+  ],
+  "surplus_confirmes": [
+    {
+      "groupe": "M1-CHI-G1",
+      "ecart": 30,
+      "justification": "Labo : deux encadrants obligatoires (sécurité)"
+    },
+    {
+      "groupe": "M2-TI-G1",
+      "ecart": 14,
+      "justification": "14h en binome"
+    }
+  ]
+}

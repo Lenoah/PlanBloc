@@ -1,9 +1,20 @@
-"""État de l'application : fichiers importés, séances placées et vérification des ressources."""
+"""État de l'application : fichiers importés, séances placées et vérification des ressources.
+
+Deux fichiers viennent des autres groupes (lecture seule) :
+  - l'export du groupe « disponibilités » : calendrier, créneaux, personnes, locaux, matériel ;
+  - le fichier du groupe « attribution » : enseignants, AA (cours), groupes (avec leurs filières) et
+    qui enseigne combien d'heures à quel groupe.
+Les enseignants sont reliés entre les deux fichiers par leur email (champ `owner` de l'export).
+
+Ce qu'on place : une « activité » = une AA pour un groupe, donnée par un enseignant
+(identifiant « groupe|email »). Une séance posée pour un groupe apparaît dans toutes les
+filières de ce groupe.
+"""
 from __future__ import annotations
 
 import math
 import shutil
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date as Date
 from datetime import time as Time
 from datetime import timedelta
@@ -14,26 +25,31 @@ from PySide6.QtCore import QObject, Signal
 from pydantic import ValidationError
 
 from . import theme
-from .models import (WEEK_DAYS, Activity, ActivitiesFile, Block, Calendar, DispoExport, PlanningFile,
-                     Resource, Slot)
+from .models import WEEK_DAYS, AttributionFile, Block, Calendar, DispoExport, PlanningFile, Slot
 
 KINDS = ("personne", "local", "materiel")
 KIND_OF_TYPE = {"person": "personne", "local": "local", "equipment": "materiel"}
 KIND_LABEL = {"personne": "Personnes", "local": "Locaux", "materiel": "Matériels"}
 FIELD_OF_KIND = {"personne": "person_id", "local": "room_id", "materiel": "material_id"}
 DISPO_PATTERN = "dispo-export*.json"
-ACT_FILE = "activites.json"
+ATTR_PATTERN = "attribution*.json"
 PLANNING_FILE = "planning.json"
 DAY_NAMES = ("Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche")
 VISIBLE_WEEKS = 12
-OUR_GROUP = "Notre groupe"
-OTHER_GROUP = "Groupe « disponibilités » · lecture seule"
+TRONC = "Tronc commun"
+DISPO_GROUP = "Groupe « disponibilités » · lecture seule"
+ATTR_GROUP = "Groupe « attribution » · lecture seule"
+OUR_GROUP = "Notre groupe · sauvegarde"
 PREVIEW_ID = "__apercu__"
 
 
 def fmt_hours(h: float) -> str:
     h = float(h)
     return f"{int(h)} h" if h.is_integer() else f"{h:.1f} h".replace(".", ",")
+
+
+def bloc_label(bloc: str) -> str:
+    return f"Bloc {bloc}" if bloc.isdigit() else bloc
 
 
 class DataError(Exception):
@@ -58,6 +74,31 @@ class FileReport:
     detail: str
 
 
+@dataclass
+class Res:
+    """Une ressource. `key` = email pour une personne qui en a un, sinon l'identifiant de l'export."""
+    key: str
+    name: str
+    kind: str
+    owner: str = ""
+    status: dict[tuple[Date, str], str] = field(default_factory=dict)
+    in_export: bool = True       # False : enseignant connu par l'attribution mais absent de l'export
+
+
+@dataclass
+class Activity:
+    """Une AA pour un groupe, donnée par un enseignant : ce qu'on glisse dans le planning."""
+    id: str
+    code: str
+    name: str
+    groupe_id: str
+    groupe_nom: str
+    options: tuple[str, ...]
+    bloc: str
+    person_id: str
+    hours: float
+
+
 def read_model(path: Path, model):
     if not path.exists():
         raise DataError(f"{path.name} : fichier introuvable.")
@@ -71,10 +112,14 @@ def read_model(path: Path, model):
         raise DataError(f"{path.name} : lecture impossible ({exc}).") from None
 
 
-def find_dispo(folder: Path) -> Optional[Path]:
-    """Le plus récent des exports du groupe « disponibilités » (la date est dans le nom)."""
-    found = sorted(Path(folder).glob(DISPO_PATTERN))
+def latest(folder: Path, pattern: str) -> Optional[Path]:
+    """Le plus récent des fichiers qui correspondent (la date est dans le nom)."""
+    found = sorted(Path(folder).glob(pattern))
     return found[-1] if found else None
+
+
+def find_dispo(folder: Path) -> Optional[Path]:
+    return latest(folder, DISPO_PATTERN)
 
 
 def default_export() -> DispoExport:
@@ -88,6 +133,10 @@ def default_export() -> DispoExport:
                Slot(id="s3", start=Time(13, 30), end=Time(15, 30)), Slot(id="s4", start=Time(16), end=Time(18))])
 
 
+def _bloc_order(bloc: str) -> tuple[int, str]:
+    return (0, bloc.zfill(3)) if bloc.isdigit() else (1, bloc)
+
+
 class Store(QObject):
     changed = Signal()
     message = Signal(str, str)      # (statut, texte)
@@ -97,22 +146,23 @@ class Store(QObject):
         super().__init__()
         self.export: DispoExport = default_export()
         self.dispo_path: Optional[Path] = None
-        self.filieres: dict[str, str] = {}          # id -> nom
-        self.filiere_id = ""
+        self.attr_path: Optional[Path] = None
         self.activities: list[Activity] = []
-        self._base_activities: list[Activity] = []
-        self._added: set[str] = set()
-        self.resources: dict[str, list[Resource]] = {k: [] for k in KINDS}
+        self.resources: dict[str, list[Res]] = {k: [] for k in KINDS}
         self.blocks: list[Block] = []
         self.reports: list[FileReport] = []
+        self.bloc = ""
+        self.filiere = ""
+        self.groupe = ""                    # "" = tous les groupes
         self.offset = 0
         self.dirty = False
         self.data_dir: Optional[Path] = None
         self.planning_path: Optional[Path] = None
-        self._res: dict[str, Resource] = {}
-        self._kind: dict[str, str] = {}
-        self._status: dict[str, dict[tuple[Date, str], str]] = {}
+        self._session: dict[str, int] = {}  # durée d'une séance choisie par activité
+        self._res: dict[str, Res] = {}
         self._acts: dict[str, Activity] = {}
+        self._multi_group: set[str] = set()
+        self._color: dict[str, int] = {}
         self._pos: dict[str, tuple[int, int, int]] = {}
         self._at: dict[tuple[int, int, int], list[Block]] = {}
         self._count: dict[str, int] = {}
@@ -173,13 +223,14 @@ class Store(QObject):
         return f"Semaine {w + 1} · {self.day_name(d)} {self.date_of(w, d):%d/%m} · {self.time_label(s, b.span)}"
 
     # ------------------------------------------------------------------ chargement
-    def load_folder(self, folder: Path, dispo_path: Optional[Path] = None) -> list[FileReport]:
+    def load_folder(self, folder: Path, dispo_path: Optional[Path] = None,
+                    attr_path: Optional[Path] = None) -> list[FileReport]:
         folder = Path(folder)
         reports: list[FileReport] = []
-        export = acts = None
+        export = attr = None
         path = Path(dispo_path) if dispo_path else find_dispo(folder)
         if path is None:
-            reports.append(FileReport("dispo-export-….json", OTHER_GROUP, False,
+            reports.append(FileReport("dispo-export-….json", DISPO_GROUP, False,
                                       f"Aucun fichier « {DISPO_PATTERN} » dans {folder}."))
         else:
             try:
@@ -189,47 +240,42 @@ class Store(QObject):
                     n[KIND_OF_TYPE[r.type]] += 1
                 unav = sum(1 for r in export.resources for e in r.exceptions if e.status == "unavailable")
                 cal = export.calendar
-                reports.append(FileReport(path.name, OTHER_GROUP, True,
+                reports.append(FileReport(path.name, DISPO_GROUP, True,
                                           f"{cal.start_date:%d/%m/%Y} → {cal.end_date:%d/%m/%Y} · "
                                           f"{n['personne']} personnes, {n['local']} locaux, {n['materiel']} matériels · "
                                           f"{unav} indisponibilités"))
             except DataError as e:
-                reports.append(FileReport(path.name, OTHER_GROUP, False, str(e)))
-        try:
-            acts = read_model(folder / ACT_FILE, ActivitiesFile)
-            n_act = sum(len(f.activities) for f in acts.filieres)
-            detail = f"{len(acts.filieres)} filières · {n_act} activités"
-            if export:
-                known = {r.id for r in export.resources}
-                unknown = {rid for f in acts.filieres for a in f.activities
-                           for rid in (a.person_id, a.room_id, a.material_id) if rid and rid not in known}
-                if unknown:
-                    detail += f" · {len(unknown)} ressources inconnues dans l'export (à choisir dans les pop-ups)"
-            reports.append(FileReport(ACT_FILE, f"{OUR_GROUP} · provisoire", True, detail))
-        except DataError as e:
-            reports.append(FileReport(ACT_FILE, OUR_GROUP, False, str(e)))
+                reports.append(FileReport(path.name, DISPO_GROUP, False, str(e)))
+        apath = Path(attr_path) if attr_path else latest(folder, ATTR_PATTERN)
+        if apath is None:
+            reports.append(FileReport("attribution….json", ATTR_GROUP, False,
+                                      f"Aucun fichier « {ATTR_PATTERN} » dans {folder}."))
+        else:
+            try:
+                attr = read_model(apath, AttributionFile)
+                detail = (f"{len(attr.enseignants)} enseignants · {len(attr.aa)} AA · {len(attr.groupes)} groupes · "
+                          f"{len(attr.attributions)} attributions")
+                if export:
+                    owners = {(r.owner or "").lower() for r in export.resources if r.type == "person"}
+                    missing = [e for e in attr.enseignants if e.email.lower() not in owners]
+                    if missing:
+                        detail += f" · {len(missing)} enseignants absents de l'export de disponibilités"
+                reports.append(FileReport(apath.name, ATTR_GROUP, True, detail))
+            except DataError as e:
+                reports.append(FileReport(apath.name, ATTR_GROUP, False, str(e)))
 
         if not all(r.ok for r in reports):
             self.reports = reports
             self.changed.emit()
             return reports
 
-        self.export = export
-        self.dispo_path = path
+        self.export, self.dispo_path, self.attr_path = export, path, apath
         self._set_calendar(export)
-        self.resources = {k: [] for k in KINDS}
-        for r in sorted(export.resources, key=lambda r: r.name.lower()):
-            self.resources[KIND_OF_TYPE[r.type]].append(r)
-        self._reindex()
-        self.filieres = {f.id: f.name for f in acts.filieres}
-        if self.filiere_id not in self.filieres:
-            self.filiere_id = acts.filieres[0].id
-        self._base_activities = [a for f in acts.filieres for a in f.activities]
-        self.activities = list(self._base_activities)
-        self._added = set()
+        self._load_resources(export, attr)
+        self._load_activities(attr)
         self.data_dir = folder
         self.planning_path = folder / PLANNING_FILE
-        self.blocks = []
+        self.blocks, self._session = [], {}
         self.offset = 0
         self._recompute()
         if self.planning_path.exists():
@@ -237,34 +283,85 @@ class Store(QObject):
                 skipped = self._apply_planning(read_model(self.planning_path, PlanningFile))
                 detail = f"{len(self.blocks)} séances placées"
                 if skipped:
-                    detail += f" · {skipped} ignorées (hors calendrier ou activité inconnue)"
-                reports.append(FileReport(PLANNING_FILE, f"{OUR_GROUP} · sauvegarde", True, detail))
+                    detail += f" · {skipped} ignorées (hors calendrier ou cours disparu de l'attribution)"
+                reports.append(FileReport(PLANNING_FILE, OUR_GROUP, True, detail))
             except DataError as e:
-                reports.append(FileReport(PLANNING_FILE, f"{OUR_GROUP} · sauvegarde", False, str(e)))
+                reports.append(FileReport(PLANNING_FILE, OUR_GROUP, False, str(e)))
         self.reports = reports
         self.dirty = False
+        self._fix_view()
         self._recompute()
         self.changed.emit()
         self.offset_changed.emit()
         n = len(self.conflicts())
         self.message.emit("ok" if n == 0 else "orange",
-                          f"Planning chargé — {len(self.blocks)} séances placées"
+                          f"Planning chargé — {len(self.activities)} cours à planifier, {len(self.blocks)} séances placées"
                           + (f", {n} conflits à vérifier." if n else ", aucun conflit."))
         return reports
 
-    def import_dispo(self, path: Path) -> list[FileReport]:
-        """Copie un export de disponibilités dans le dossier de données puis recharge tout."""
+    def _load_resources(self, export: DispoExport, attr: AttributionFile) -> None:
+        self.resources = {k: [] for k in KINDS}
+        self._res = {}
+        for r in export.resources:
+            kind = KIND_OF_TYPE[r.type]
+            key = (r.owner or "").lower() if kind == "personne" and r.owner else r.id
+            res = Res(key, r.name, kind, r.owner or "", {(e.on, e.slot_id): e.status for e in r.exceptions})
+            self._res[key] = res
+            self.resources[kind].append(res)
+        # Enseignants de l'attribution que l'export ne connaît pas encore.
+        for e in attr.enseignants:
+            key = e.email.lower()
+            if key not in self._res:
+                res = Res(key, e.nom, "personne", e.email, in_export=False)
+                self._res[key] = res
+                self.resources["personne"].append(res)
+        for lst in self.resources.values():
+            lst.sort(key=lambda r: r.name.lower())
+
+    def _load_activities(self, attr: AttributionFile) -> None:
+        aa = {a.code: a for a in attr.aa}
+        by_group: dict[str, list] = {}
+        for a in attr.attributions:
+            by_group.setdefault(a.groupe, []).append(a)
+        groups_per_aa: dict[str, int] = {}
+        for g in attr.groupes:
+            groups_per_aa[g.aa] = groups_per_aa.get(g.aa, 0) + 1
+        self._multi_group = {c for c, n in groups_per_aa.items() if n > 1}
+        acts: list[Activity] = []
+        for g in attr.groupes:
+            course = aa[g.aa]
+            base = dict(code=course.code, name=course.intitule, groupe_id=g.id, groupe_nom=g.nom,
+                        options=tuple(g.options), bloc=course.bloc)
+            atts = [a for a in by_group.get(g.id, []) if a.heures > 0]
+            if atts:
+                for a in atts:
+                    email = a.enseignant.lower()
+                    acts.append(Activity(id=f"{g.id}|{email}", person_id=email, hours=a.heures, **base))
+            elif course.heures_prevues > 0:        # pas encore attribué : enseignant à choisir
+                acts.append(Activity(id=g.id, person_id="", hours=course.heures_prevues, **base))
+        acts.sort(key=lambda a: (_bloc_order(a.bloc), a.code, a.groupe_nom, self.name(a.person_id)))
+        self.activities = acts
+        self._acts = {a.id: a for a in acts}
+        # Une couleur par AA, la même dans toutes les filières ; numérotée dans chaque bloc.
+        self._color, per_bloc = {}, {}
+        for a in acts:
+            if a.code not in self._color:
+                self._color[a.code] = per_bloc.get(a.bloc, 0)
+                per_bloc[a.bloc] = self._color[a.code] + 1
+
+    def import_file(self, path: Path) -> list[FileReport]:
+        """Copie un fichier d'un autre groupe dans le dossier de données puis recharge tout."""
         path = Path(path)
         folder = self.data_dir or path.parent
         target = folder / path.name
         if path.resolve() != target.resolve():
             shutil.copy2(path, target)
-        return self.load_folder(folder, target)
+        if target.match(DISPO_PATTERN):
+            return self.load_folder(folder, dispo_path=target)
+        return self.load_folder(folder, attr_path=target)
 
     def open_planning(self, path: Path) -> None:
         pf = read_model(Path(path), PlanningFile)
-        self.activities = list(self._base_activities)
-        self._added = set()
         skipped = self._apply_planning(pf)
         self.planning_path = Path(path)
         self.dirty = False
@@ -279,7 +376,7 @@ class Store(QObject):
         path = Path(path) if path else self.planning_path
         if path is None:
             raise OSError("aucun fichier de planning défini")
-        data = PlanningFile(blocks=self.blocks, extra_activities=[a for a in self.activities if a.id in self._added])
+        data = PlanningFile(blocks=self.blocks, session_hours=self._session)
         path.write_text(data.model_dump_json(by_alias=True, indent=2), encoding="utf-8")
         self.planning_path = path
         self.dirty = False
@@ -288,35 +385,18 @@ class Store(QObject):
         return path
 
     def _apply_planning(self, pf: PlanningFile) -> int:
-        known = {a.id for a in self.activities}
-        first = next(iter(self.filieres), "")
-        for a in pf.extra_activities:
-            if a.id not in known:
-                if a.filiere_id not in self.filieres:
-                    a.filiere_id = first
-                self.activities.append(a)
-                self._added.add(a.id)
-                known.add(a.id)
+        self._session = {k: v for k, v in pf.session_hours.items() if k in self._acts}
         kept, skipped = [], 0
         for b in pf.blocks:
             p = self.position(b.on, b.slot_id)
-            if b.activity_id in known and p and p[2] + b.span <= len(self.slots):
+            if b.activity_id in self._acts and p and p[2] + b.span <= len(self.slots):
                 kept.append(b)
             else:
                 skipped += 1
         self.blocks = kept
         return skipped
 
-    def _reindex(self) -> None:
-        self._res, self._kind, self._status = {}, {}, {}
-        for kind, lst in self.resources.items():
-            for r in lst:
-                self._res[r.id] = r
-                self._kind[r.id] = kind
-                self._status[r.id] = {(e.on, e.slot_id): e.status for e in r.exceptions}
-
     def _recompute(self) -> None:
-        self._acts = {a.id: a for a in self.activities}
         self._pos, self._at, self._count = {}, {}, {}
         for b in self.blocks:
             w, d, s = self.position(b.on, b.slot_id) or (0, 0, 0)
@@ -326,25 +406,87 @@ class Store(QObject):
             self._count[b.activity_id] = self._count.get(b.activity_id, 0) + b.span
         self._checks = {b.id: self.evaluate(b, *self._pos[b.id]) for b in self.blocks}
 
-    # ------------------------------------------------------------------ filières
-    @property
-    def filiere(self) -> str:
-        return self.filieres.get(self.filiere_id, "")
+    # ------------------------------------------------------------------ vue : bloc → filière → groupe
+    def blocs(self) -> list[str]:
+        return sorted({a.bloc for a in self.activities}, key=_bloc_order)
 
-    def set_filiere(self, fid: str) -> None:
-        if fid in self.filieres and fid != self.filiere_id:
-            self.filiere_id = fid
+    def filieres(self, bloc: Optional[str] = None) -> list[str]:
+        """Filières du bloc (d'après les options des groupes). « Tronc commun » s'il y a des groupes sans option."""
+        bloc = self.bloc if bloc is None else bloc
+        acts = [a for a in self.activities if a.bloc == bloc]
+        names = sorted({o for a in acts for o in a.options}, key=str.lower)
+        return ([TRONC] if any(not a.options for a in acts) else []) + names
+
+    def groupes(self) -> list[str]:
+        return sorted({a.groupe_nom for a in self.activities if self._in_view(a, with_group=False)})
+
+    def set_view(self, bloc: Optional[str] = None, filiere: Optional[str] = None,
+                 groupe: Optional[str] = None) -> None:
+        before = (self.bloc, self.filiere, self.groupe)
+        if bloc is not None and bloc != self.bloc:
+            self.bloc, self.filiere, self.groupe = bloc, "", ""
+        if filiere is not None and filiere != self.filiere:
+            self.filiere, self.groupe = filiere, ""
+        if groupe is not None:
+            self.groupe = groupe
+        self._fix_view()
+        if (self.bloc, self.filiere, self.groupe) != before:
             self.changed.emit()
-            left = sum(self.remaining_hours(a) for a in self.filiere_activities())
-            self.message.emit("ok", f"Filière « {self.filiere} » — {fmt_hours(left)} à placer.")
+            left = sum(self.remaining_hours(a) for a in self.view_activities())
+            self.message.emit("ok", f"{self.view_label()} — {len(self.view_activities())} cours, "
+                                    f"{fmt_hours(left)} à placer.")
 
-    def filiere_activities(self, fid: Optional[str] = None) -> list[Activity]:
-        fid = fid or self.filiere_id
-        return [a for a in self.activities if a.filiere_id == fid]
+    def _fix_view(self) -> None:
+        blocs = self.blocs()
+        if self.bloc not in blocs:
+            self.bloc = blocs[0] if blocs else ""
+        fils = self.filieres()
+        if self.filiere not in fils:
+            self.filiere = next((f for f in fils if f != TRONC), fils[0] if fils else "")
+        if self.groupe and self.groupe not in self.groupes():
+            self.groupe = ""
 
-    def filiere_of(self, b: Block) -> str:
+    def view_label(self) -> str:
+        parts = [bloc_label(self.bloc), self.filiere] + ([self.groupe] if self.groupe else [])
+        return " · ".join(p for p in parts if p)
+
+    def _in_view(self, a: Activity, with_group: bool = True) -> bool:
+        if a.bloc != self.bloc:
+            return False
+        if self.filiere == TRONC:
+            if a.options:
+                return False
+        elif a.options and self.filiere not in a.options:
+            return False
+        return not (with_group and self.groupe and a.groupe_nom != self.groupe)
+
+    def view_activities(self) -> list[Activity]:
+        return [a for a in self.activities if self._in_view(a)]
+
+    def in_view(self, b: Block) -> bool:
         a = self._acts.get(b.activity_id)
-        return a.filiere_id if a else ""
+        return bool(a and self._in_view(a))
+
+    def audience(self, a: Activity) -> str:
+        """Qui suit ce cours : « Bloc 2 · Chimie, Informatique » (+ le groupe s'il y en a plusieurs)."""
+        who = ", ".join(a.options) if a.options else TRONC
+        grp = f" · {a.groupe_nom}" if a.code in self._multi_group and a.groupe_nom else ""
+        return f"{bloc_label(a.bloc)} · {who}{grp}"
+
+    def audience_of(self, b: Block) -> str:
+        a = self._acts.get(b.activity_id)
+        return self.audience(a) if a else ""
+
+    def _common_students(self, a: Activity, o: Activity) -> Optional[str]:
+        """Les étudiants communs à deux cours (texte), ou None s'il n'y en a pas."""
+        if a.groupe_id == o.groupe_id or a.bloc != o.bloc or a.code == o.code:
+            return None      # même groupe (co-enseignement) ou autre groupe du même cours
+        if a.code in self._multi_group and o.code in self._multi_group and a.groupe_nom != o.groupe_nom:
+            return None
+        if not a.options or not o.options:
+            return ", ".join(a.options or o.options) or TRONC
+        common = [x for x in a.options if x in o.options]
+        return ", ".join(common) if common else None
 
     # ------------------------------------------------------------------ lecture
     def activity(self, act_id: str) -> Optional[Activity]:
@@ -357,21 +499,21 @@ class Store(QObject):
     def block(self, bid: str) -> Optional[Block]:
         return next((b for b in self.blocks if b.id == bid), None)
 
-    def name(self, rid: str) -> str:
-        r = self._res.get(rid)
+    def resource(self, key: str) -> Optional[Res]:
+        return self._res.get(key)
+
+    def name(self, key: str) -> str:
+        r = self._res.get(key)
         return r.name if r else ""
 
-    def kind_of(self, rid: str) -> str:
-        return self._kind.get(rid, "")
+    def kind_of(self, key: str) -> str:
+        r = self._res.get(key)
+        return r.kind if r else ""
 
     def colors(self, act: Optional[Activity]) -> tuple[str, str]:
         if act is None:
             return theme.PALETTE[-1]
-        if act.color:
-            return theme.tint(act.color), act.color
-        same = [a.id for a in self.activities if a.filiere_id == act.filiere_id]
-        idx = same.index(act.id) if act.id in same else 0
-        return theme.PALETTE[idx % len(theme.PALETTE)]
+        return theme.PALETTE[self._color.get(act.code, 0) % len(theme.PALETTE)]
 
     def blocks_at(self, w: int, d: int, s: int) -> list[Block]:
         return list(self._at.get((w, d, s), []))
@@ -388,43 +530,50 @@ class Store(QObject):
     def remaining_hours(self, act: Activity) -> float:
         return max(0.0, act.hours - self.placed_count(act.id) * self.block_hours)
 
+    def session_hours(self, act: Activity) -> int:
+        return self._session.get(act.id, round(self.block_hours))
+
+    def session_choices(self) -> list[int]:
+        """Durées de séance possibles : 1 ou 2 créneaux (2 h ou 4 h avec des créneaux de 2 h)."""
+        return [round(n * self.block_hours) for n in (1, 2)]
+
     def session_span(self, act: Activity) -> int:
         """Nombre de créneaux de la prochaine séance (4 h avec des créneaux de 2 h = 2), limité au reste."""
-        want = max(1, math.ceil(act.session_hours * 60 / self.slot_minutes - 1e-9))
+        want = max(1, math.ceil(self.session_hours(act) * 60 / self.slot_minutes - 1e-9))
         return min(want, self.remaining_blocks(act))
 
-    def count_for_resource(self, rid: str) -> int:
-        return sum(1 for b in self.blocks if rid in (b.person_id, b.room_id, b.material_id))
+    def count_for_resource(self, key: str) -> int:
+        return sum(1 for b in self.blocks if key in (b.person_id, b.room_id, b.material_id))
 
-    def is_unavailable(self, rid: str, w: int, d: int, s: int) -> bool:
-        st = self._status.get(rid)
-        if st is None or not 0 <= s < len(self.slots):
+    def is_unavailable(self, key: str, w: int, d: int, s: int) -> bool:
+        r = self._res.get(key)
+        if r is None or not r.in_export or not 0 <= s < len(self.slots):
             return False
-        return st.get((self.date_of(w, d), self.slots[s].id), self.cal.default_status) == "unavailable"
+        return r.status.get((self.date_of(w, d), self.slots[s].id), self.cal.default_status) == "unavailable"
 
-    def used_by(self, rid: str, w: int, d: int, s: int, except_id: str = "") -> Optional[Block]:
+    def used_by(self, key: str, w: int, d: int, s: int, except_id: str = "") -> Optional[Block]:
         for o in self._at.get((w, d, s), []):
-            if o.id != except_id and rid in (o.person_id, o.room_id, o.material_id):
+            if o.id != except_id and key in (o.person_id, o.room_id, o.material_id):
                 return o
         return None
 
-    def availability(self, rid: str, b: Block) -> tuple[str, Optional[Block]]:
+    def availability(self, key: str, b: Block) -> tuple[str, Optional[Block]]:
         """État d'une ressource sur tous les créneaux de la séance : libre, indisponible ou pris."""
         w, d, s = self.pos(b)
         cells = [(w, d, s + i) for i in range(b.span)]
-        if any(self.is_unavailable(rid, *c) for c in cells):
+        if any(self.is_unavailable(key, *c) for c in cells):
             return "indisponible", None
         for c in cells:
-            other = self.used_by(rid, *c, except_id=b.id)
+            other = self.used_by(key, *c, except_id=b.id)
             if other:
                 return "pris", other
         return "libre", None
 
-    def availability_label(self, rid: str, b: Block) -> str:
-        state, other = self.availability(rid, b)
+    def availability_label(self, key: str, b: Block) -> str:
+        state, other = self.availability(key, b)
         if state == "pris":
-            return f"{self.name(rid)} — pris par {self.activity_name(other.activity_id)}"
-        return f"{self.name(rid)} — {state}"
+            return f"{self.name(key)} — pris par {self.activity_name(other.activity_id)}"
+        return f"{self.name(key)} — {state}"
 
     def check(self, b: Block) -> Check:
         return self._checks.get(b.id) or self.evaluate(b, *self.pos(b))
@@ -458,26 +607,35 @@ class Store(QObject):
         if reason:
             return Check("rouge", [reason])
         cells = [(w, d, s + i) for i in range(b.span)]
-        fil = self.filiere_of(b)
+        act = self._acts.get(b.activity_id)
         lines: list[str] = []
         used = bad = 0
-        for rid in (b.person_id, b.room_id, b.material_id):
-            if not rid:
+        for key in (b.person_id, b.room_id, b.material_id):
+            if not key:
                 continue
             used += 1
-            if any(self.is_unavailable(rid, *c) for c in cells):
+            if any(self.is_unavailable(key, *c) for c in cells):
                 bad += 1
-                lines.append(f"{self.name(rid) or rid} n'est pas disponible.")
+                lines.append(f"{self.name(key) or key} n'est pas disponible.")
                 continue
-            other = next((o for c in cells if (o := self.used_by(rid, *c, except_id=b.id))), None)
+            other = next((o for c in cells if (o := self.used_by(key, *c, except_id=b.id))), None)
             if other:
                 bad += 1
-                where = "" if self.filiere_of(other) == fil else f" ({self.filieres.get(self.filiere_of(other), '?')})"
-                lines.append(f"{self.name(rid) or rid} est déjà pris par « {self.activity_name(other.activity_id)} »{where}.")
-        clash = next((o for c in cells for o in self._at.get(c, [])
-                      if o.id != b.id and self.filiere_of(o) == fil), None)
+                where = "" if self.in_view(other) else f" ({self.audience_of(other)})"
+                lines.append(f"{self.name(key) or key} est déjà pris par « {self.activity_name(other.activity_id)} »{where}.")
+        clash = None
+        if act:
+            for c in cells:
+                for o in self._at.get(c, []):
+                    oa = self._acts.get(o.activity_id)
+                    who = self._common_students(act, oa) if (o.id != b.id and oa) else None
+                    if who:
+                        clash = (oa, who)
+                        break
+                if clash:
+                    break
         if clash:
-            lines.append(f"La filière a déjà « {self.activity_name(clash.activity_id)} » à ce moment.")
+            lines.append(f"Les étudiants ({clash[1]}) ont déjà « {clash[0].name} » à ce moment.")
         status = "ok"
         if used and bad == used:
             status = "rouge"
@@ -486,7 +644,10 @@ class Store(QObject):
         if not b.person_id or not b.room_id:
             if status == "ok":
                 status = "incomplet"
-            lines.append("Aucun local choisi." if not b.room_id else "Aucun intervenant choisi.")
+            lines.append("Aucun local choisi." if not b.room_id else "Aucun enseignant choisi.")
+        person = self._res.get(b.person_id)
+        if person and not person.in_export:
+            lines.append(f"{person.name} n'a pas encore encodé ses disponibilités.")
         if status == "ok":
             lines.append("Tout est disponible, aucun conflit.")
         return Check(status, lines)
@@ -498,8 +659,7 @@ class Store(QObject):
             if act is None or self.remaining_blocks(act) == 0:
                 return "rouge"
             b = Block(id=PREVIEW_ID, activity_id=act.id, on=self.cal.start_date, slot_id=self.slots[0].id,
-                      span=self.session_span(act), person_id=act.person_id, room_id=act.room_id,
-                      material_id=act.material_id)
+                      span=self.session_span(act), person_id=act.person_id)
         else:
             b = self.block(ident)
             if b is None:
@@ -529,7 +689,15 @@ class Store(QObject):
         b.on = self.date_of(w, d)
         b.slot_id = self.slots[s].id
 
-    def place_new(self, act_id: str, w: int, d: int, s: int) -> Optional[Block]:
+    def set_session_hours(self, act_id: str, hours: int) -> None:
+        act = self.activity(act_id)
+        if act is None or self.session_hours(act) == hours:
+            return
+        self._session[act_id] = hours
+        self._commit("ok", f"« {act.name} » : prochaines séances de {fmt_hours(hours)}.")
+
+    def place_new(self, act_id: str, w: int, d: int, s: int, room_id: str = "",
+                  quiet: bool = False) -> Optional[Block]:
         act = self.activity(act_id)
         if act is None:
             return None
@@ -542,40 +710,64 @@ class Store(QObject):
             self.message.emit("rouge", f"« {act.name} » non placée : {reason}")
             return None
         b = Block(id=self._new_id("b", {x.id for x in self.blocks}), activity_id=act.id,
-                  on=self.date_of(w, d), slot_id=self.slots[s].id, span=span,
-                  person_id=act.person_id, room_id=act.room_id, material_id=act.material_id)
+                  on=self.date_of(w, d), slot_id=self.slots[s].id, span=span, person_id=act.person_id,
+                  room_id=room_id)
         self.blocks.append(b)
         self._recompute()
+        if quiet:               # étalement : un seul message à la fin
+            self.dirty = True
+            return b
         text = (f"Séance de {fmt_hours(span * self.block_hours)} de « {act.name} » placée — "
                 f"{self.day_name(d).lower()} {self.date_of(w, d):%d/%m}, {self.time_label(s, span)}. "
                 f"Reste {fmt_hours(self.remaining_hours(act))}.")
         self._commit(self.check(b).status, text + self._issues(b))
         return b
-    
-    def place_repeated(self, act_id: str, w: int, d: int, s: int) -> int:
-        # Je place le même cours chaque semaine.
+
+    def repeat_plan(self, act_id: str, w: int, d: int, s: int) -> list[tuple[int, int]]:
+        """Semaines (et nombre de créneaux) qu'un étalement « chaque semaine » occuperait, sans rien poser."""
+        act = self.activity(act_id)
+        if act is None:
+            return []
+        left = self.remaining_blocks(act)
+        want = self.session_span(act) if left else 0
+        plan = []
+        for semaine in range(w, self.weeks):
+            if left <= 0:
+                break
+            span = min(want, left)
+            # Je saute les semaines où le jour n'est pas possible (congé, hors calendrier).
+            if self.fits(semaine, d, s, span) is None:
+                plan.append((semaine, span))
+                left -= span
+        return plan
+
+    def room_free_weeks(self, room: str, plan: list[tuple[int, int]], d: int, s: int) -> int:
+        """Nombre de semaines du plan où le local est libre (ni indisponible, ni pris)."""
+        free = 0
+        for w, span in plan:
+            cells = [(w, d, s + i) for i in range(span)]
+            if not any(self.is_unavailable(room, *c) or self.used_by(room, *c) for c in cells):
+                free += 1
+        return free
+
+    def place_repeated(self, act_id: str, w: int, d: int, s: int, room_id: str = "") -> int:
+        # Je place le même cours chaque semaine, avec le même local.
         act = self.activity(act_id)
         if act is None:
             return 0
-
-        nombre = 0
-
-        for semaine in range(w, self.weeks):
-            # Je vérifie s'il reste des heures à placer.
-            if self.remaining_blocks(act) <= 0:
-                break
-
-            span = self.session_span(act)
-
-            # Je vérifie si le jour et le créneau sont autorisés.
-            if self.fits(semaine, d, s, span) is not None:
-                continue
-
-            # Je place le cours à la même heure.
-            if self.place_new(act_id, semaine, d, s) is not None:
-                nombre += 1
-
-        return nombre
+        placed = [b for semaine, _ in self.repeat_plan(act_id, w, d, s)
+                  if (b := self.place_new(act_id, semaine, d, s, room_id, quiet=True)) is not None]
+        if not placed:
+            self.message.emit("rouge", f"« {act.name} » : aucune séance placée.")
+            return 0
+        problems = sum(1 for b in placed if self.check(b).is_conflict)
+        room = f", local {self.name(room_id)}" if room_id else ""
+        text = (f"« {act.name} » étalé : {len(placed)} séances le {self.day_name(d).lower()} "
+                f"{self.time_label(s, placed[0].span)}{room}. Reste {fmt_hours(self.remaining_hours(act))}.")
+        if problems:
+            text += f" {problems} séances en conflit : voir l'onglet Conflits."
+        self._commit("orange" if problems else "ok", text)
+        return len(placed)
 
     def move_block(self, bid: str, w: int, d: int, s: int) -> None:
         b = self.block(bid)
@@ -600,25 +792,29 @@ class Store(QObject):
         left = fmt_hours(self.remaining_hours(act)) if act else "?"
         self._commit("incomplet", f"Séance retirée — « {self.activity_name(b.activity_id)} » : reste {left} à placer.")
 
-    def set_block_resource(self, bid: str, field: str, value: str) -> None:
+    def sessions_of(self, bid: str) -> list[Block]:
+        """Toutes les séances du même cours (même AA, même groupe, même enseignant)."""
         b = self.block(bid)
-        if b is None or field not in FIELD_OF_KIND.values() or getattr(b, field) == value:
+        return [o for o in self.blocks if b and o.activity_id == b.activity_id]
+
+    def set_block_resource(self, bid: str, field: str, value: str, all_sessions: bool = False) -> None:
+        b = self.block(bid)
+        if b is None or field not in FIELD_OF_KIND.values():
             return
-        setattr(b, field, value or "")
+        targets = [o for o in (self.sessions_of(bid) if all_sessions else [b]) if getattr(o, field) != (value or "")]
+        if not targets:
+            return
+        for o in targets:
+            setattr(o, field, value or "")
         self._recompute()
         chk = self.check(b)
-        self._commit(chk.status, "Ressource modifiée — " + " ".join(chk.lines))
-
-    def add_activity(self, name: str, person_id: str, room_id: str, hours: int,
-                     session_hours: int = 2, filiere_id: str = "", material_id: str = "") -> Activity:
-        act = Activity(id=self._new_id("a", {a.id for a in self.activities}), name=name,
-                       person_id=person_id, room_id=room_id, material_id=material_id, hours=hours,
-                       session_hours=session_hours, filiere_id=filiere_id or self.filiere_id)
-        self.activities.append(act)
-        self._added.add(act.id)
-        self._commit("ok", f"« {name} » ajoutée ({fmt_hours(hours)}, séances de {fmt_hours(session_hours)}) — "
-                           f"glissez-la dans le planning.")
-        return act
+        if all_sessions:
+            bad = sum(1 for o in self.sessions_of(bid) if self.check(o).is_conflict)
+            text = (f"Ressource modifiée sur {len(targets)} séances de « {self.activity_name(b.activity_id)} »"
+                    + (f" — {bad} en conflit." if bad else " — aucun conflit."))
+            self._commit("orange" if bad else "ok", text)
+        else:
+            self._commit(chk.status, "Ressource modifiée — " + " ".join(chk.lines))
 
     def shift_weeks(self, direction: int) -> None:
         new = self.offset + direction * VISIBLE_WEEKS

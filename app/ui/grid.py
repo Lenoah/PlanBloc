@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from PySide6.QtCore import QPoint, Qt, QTimer, Signal
 from PySide6.QtGui import QBrush, QColor, QPainter, QPen
-from PySide6.QtWidgets import ( QApplication, QFrame, QGridLayout, QHBoxLayout, QLabel, QPushButton, QDialog, QRadioButton,QButtonGroup, QToolButton, QVBoxLayout,QGraphicsDropShadowEffect)
+from PySide6.QtWidgets import ( QApplication, QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel, QPushButton, QDialog, QRadioButton,QButtonGroup, QToolButton, QVBoxLayout,QGraphicsDropShadowEffect)
 from .. import theme
 from ..store import VISIBLE_WEEKS
 from . import dnd
@@ -84,28 +84,37 @@ class BlockCard(QFrame):
 
         sub = QHBoxLayout()
         sub.setSpacing(3)
+        self._sub: list[QLabel] = []          # 2e ligne (local · enseignant), cachée si la case est trop petite
         if resource_kind == "personne":
-            names = [resource_label(store, block.room_id, "Local à choisir")]
+            names = [resource_label(store, block.room_id, "Local à choisir")]  # vue d'une personne
         elif resource_kind in ("local", "materiel"):
-            names = [resource_label(store, block.person_id, "Intervenant à choisir")]
+            names = [resource_label(store, block.person_id, "Enseignant à choisir")]
         else:
             names = [resource_label(store, block.room_id, "Local ?"),
-                     resource_label(store, block.person_id, "Intervenant ?")]
+                     resource_label(store, block.person_id, "Enseignant ?")]
         for i, n in enumerate(names):
             n.setStyleSheet("QLabel { font-size: 11px; color: #4a5a6b; } QLabel:hover { color: #2563eb; }")
             if i:
                 dot = QLabel("·")
                 dot.setStyleSheet("font-size: 11px; color: #4a5a6b;")
                 sub.addWidget(dot)
+                self._sub.append(dot)
             sub.addWidget(n, 1)
+            self._sub.append(n)
         lay.addLayout(sub)
 
-        tip = list(chk.lines) if editable else []
+        tip = [store.audience_of(block)] + (list(chk.lines) if editable else [])
         tip.append(OVERLAY_HINT)
         self.setToolTip("\n".join(tip))
-        self.setMinimumHeight(38)
+        # Petite hauteur minimale : la grille entière doit pouvoir tenir à l'écran.
+        self.setMinimumHeight(18)
         if editable:
             self.setCursor(Qt.CursorShape.OpenHandCursor)
+
+    def set_full(self, full: bool) -> None:
+        """Affiche ou cache la 2e ligne (local · enseignant) selon la place laissée par la case."""
+        for w in self._sub:
+            w.setVisible(full)
 
     def enterEvent(self, e):
         if self.editable:
@@ -153,10 +162,9 @@ class Cell(QFrame):
         self.overlay: str | None = None
         self.hover = False
         self.cards: list[BlockCard] = []
-        self.setMinimumSize(110, 52)
         self.lay = QVBoxLayout(self)
-        self.lay.setContentsMargins(4, 4, 4, 4)
-        self.lay.setSpacing(3)
+        self.lay.setContentsMargins(3, 3, 3, 3)
+        self.lay.setSpacing(2)
         self.note = QLabel()
         self.note.setStyleSheet("color: #6b7a8b; font-size: 11px; font-style: italic; background: transparent;")
         self.note.setWordWrap(True)
@@ -195,6 +203,19 @@ class Cell(QFrame):
     def add_card(self, card: BlockCard) -> None:
         self.lay.insertWidget(self.lay.count() - 1, card)
         self.cards.append(card)
+        self._fit_cards()
+
+    def _fit_cards(self) -> None:
+        # Place par séance dans la case : assez pour deux lignes, sinon seulement le nom.
+        if self.cards:
+            free = self.height() - 6 - 2 * (len(self.cards) - 1) - (self.note.height() if self.note.isVisible() else 0)
+            full = free / len(self.cards) >= 36
+            for c in self.cards:
+                c.set_full(full)
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        self._fit_cards()
 
     def dragEnterEvent(self, e):
         if dnd.decode(e.mimeData()):
@@ -250,12 +271,19 @@ class Cell(QFrame):
             
 
 class PlacementDialog(QDialog):
-    def __init__(self, nom_cours, jour, horaire, parent=None):
+    """Une seule séance ou chaque semaine, et le local à utiliser pour toutes les séances."""
+
+    def __init__(self, store, act, w, d, s, parent=None):
         super().__init__(parent)
+        self.store, self.act, self.w, self.d, self.s = store, act, w, d, s
+        span = store.session_span(act)
+        nom_cours, jour, horaire = act.name, f"{store.day_name(d)} {store.date_of(w, d):%d/%m}", store.time_label(s, span)
+        self.plan = store.repeat_plan(act.id, w, d, s)
+        self.room_id = ""
 
         # Je prépare ma fenêtre.
         self.setWindowTitle("Planifier une séance")
-        self.setFixedWidth(480)
+        self.setFixedWidth(500)
         self.setObjectName("PlacementDialog")
         self.choix = "une_fois"
 
@@ -317,14 +345,8 @@ class PlacementDialog(QDialog):
         )
 
         header_layout = QVBoxLayout(header)
-        header_layout.setContentsMargins(26, 24, 26, 25)
-        header_layout.setSpacing(8)
-
-        icone = QLabel("▦")
-        icone.setStyleSheet(
-            "color: #ffffff; font-size: 28px;"
-        )
-        header_layout.addWidget(icone)
+        header_layout.setContentsMargins(26, 18, 26, 18)
+        header_layout.setSpacing(6)
 
         titre = QLabel("Planifier une séance")
         titre.setStyleSheet(
@@ -349,8 +371,8 @@ class PlacementDialog(QDialog):
         )
 
         corps = QVBoxLayout(contenu)
-        corps.setContentsMargins(26, 24, 26, 25)
-        corps.setSpacing(14)
+        corps.setContentsMargins(26, 18, 26, 20)
+        corps.setSpacing(12)
 
         # Je crée une carte avec les informations du cours.
         info = QFrame()
@@ -398,15 +420,18 @@ class PlacementDialog(QDialog):
         self.option_unique.setObjectName("ChoiceCard")
         self.option_unique.setCheckable(True)
         self.option_unique.setChecked(True)
-        self.option_unique.setMinimumHeight(78)
+        self.option_unique.setMinimumHeight(66)
 
+        weeks = [w + 1 for w, _ in self.plan]
+        detail = (f"{len(weeks)} séances, semaines {weeks[0]} à {weeks[-1]}" if weeks else "aucune semaine possible")
         self.option_repetition = QPushButton(
             "◷   Chaque semaine\n"
-            "       Même jour et même horaire"
+            f"       Même jour et même horaire · {detail}"
         )
         self.option_repetition.setObjectName("ChoiceCard")
         self.option_repetition.setCheckable(True)
-        self.option_repetition.setMinimumHeight(78)
+        self.option_repetition.setMinimumHeight(66)
+        self.option_repetition.setEnabled(bool(self.plan))
 
         # Je permets de sélectionner un seul choix.
         groupe = QButtonGroup(self)
@@ -416,6 +441,20 @@ class PlacementDialog(QDialog):
 
         corps.addWidget(self.option_unique)
         corps.addWidget(self.option_repetition)
+
+        # Je choisis le local une seule fois pour toutes les séances.
+        titre_local = QLabel("Local")
+        titre_local.setStyleSheet("font-size: 14px; font-weight: 700; color: #172b4d;")
+        corps.addWidget(titre_local)
+        self.local = QComboBox()
+        self.local.setMinimumHeight(34)
+        corps.addWidget(self.local)
+        self.local_info = QLabel()
+        self.local_info.setWordWrap(True)
+        self.local_info.setStyleSheet("font-size: 12px; color: #64748b;")
+        corps.addWidget(self.local_info)
+        groupe.buttonToggled.connect(lambda *_: self._fill_rooms())
+        self._fill_rooms()
 
         # Je crée les boutons du bas.
         boutons = QHBoxLayout()
@@ -434,10 +473,48 @@ class PlacementDialog(QDialog):
         boutons.addWidget(annuler)
         boutons.addWidget(confirmer)
 
-        corps.addSpacing(10)
+        corps.addSpacing(6)
         corps.addLayout(boutons)
 
         layout.addWidget(contenu)
+
+    def _fill_rooms(self) -> None:
+        """Chaque local avec sa disponibilité pour la séance ou pour tout l'étalement ; les plus libres d'abord."""
+        st = self.store
+        repeat = self.option_repetition.isChecked()
+        plan = self.plan if repeat else [(self.w, st.session_span(self.act))]
+        current = self.local.currentData() if self.local.count() else ""
+        rows = [(st.room_free_weeks(r.key, plan, self.d, self.s), r) for r in st.resources["local"]]
+        rows.sort(key=lambda x: (-x[0], x[1].name.lower()))
+        self.local.blockSignals(True)
+        self.local.clear()
+        self.local.addItem("— choisir plus tard —", "")
+        for free, r in rows:
+            if repeat:
+                state = "libre toutes les semaines" if free == len(plan) else f"libre {free} semaines sur {len(plan)}"
+            else:
+                state = "libre" if free else "occupé ou indisponible"
+            self.local.addItem(f"{r.name} — {state}", r.key)
+            color = "#1d7a43" if free == len(plan) else "#a15c00" if free else "#b42323"
+            self.local.setItemData(self.local.count() - 1, QColor(color), Qt.ItemDataRole.ForegroundRole)
+        self.local.setCurrentIndex(max(0, self.local.findData(current)))
+        self.local.blockSignals(False)
+        self.local_info.setText("Le local choisi sera utilisé pour toutes les séances de l'étalement ; "
+                                "vous pourrez le changer ensuite dans la pop-up d'une séance." if repeat else
+                                "Vous pourrez le changer ensuite dans la pop-up de la séance.")
+
+    def showEvent(self, e):
+        # Je garde la fenêtre entière à l'écran, centrée sur la fenêtre principale.
+        super().showEvent(e)
+        screen = (self.parentWidget() or self).screen().availableGeometry()
+        self.setMaximumHeight(screen.height() - 40)
+        self.adjustSize()
+        ref = self.parentWidget().frameGeometry() if self.parentWidget() else screen
+        geo = self.frameGeometry()
+        geo.moveCenter(ref.center())
+        geo.moveTop(max(screen.top() + 20, min(geo.top(), screen.bottom() - geo.height() - 20)))
+        geo.moveLeft(max(screen.left(), min(geo.left(), screen.right() - geo.width())))
+        self.move(geo.topLeft())
 
     def valider(self):
         # Je récupère le choix de l'utilisateur.
@@ -445,6 +522,7 @@ class PlacementDialog(QDialog):
             self.choix = "repetition"
         else:
             self.choix = "une_fois"
+        self.room_id = self.local.currentData() or ""
 
         self.accept()
 
@@ -453,15 +531,24 @@ class PlacementDialog(QDialog):
 
 
 class PlanningGrid(QFrame):
-    """editable=True : onglet Planning. editable=False : vue d'une ressource (consultation seule)."""
+    """editable=True : onglet Planning. editable=False : vue d'une ressource (consultation seule).
+
+    Zoom : None = ajusté à la fenêtre (toutes les semaines et tous les jours visibles) ;
+    sinon un facteur appliqué à la taille de base d'une case (110 × 52 px), la grille défile.
+    """
     block_clicked = Signal(str)
+    zoom_changed = Signal()
+    CELL_W, CELL_H = 110, 52
+    FIT_W, FIT_H = 40, 20          # taille minimale d'une case en mode « ajusté »
+    ZOOM_MIN, ZOOM_MAX, ZOOM_STEP = 0.5, 2.0, 0.1
 
     def __init__(self, store, editable: bool = True, parent=None):
         super().__init__(parent)
         self.setObjectName("Card")
         self.store, self.editable = store, editable
-        # Je garde le niveau de zoom du planning.
-        self.zoom = 1.0
+        # Je garde le niveau de zoom du planning (None = ajusté à l'écran).
+        self.zoom: float | None = None
+        self._fit_zoom = 0.0                   # taille « ajustée » au moment où l'on a zoomé
         self.resource_id: str | None = None
         self.overlay_id: str | None = None
         self._drag: tuple[str, str, int, int] | None = None     # type, identifiant, partie, nb créneaux
@@ -527,10 +614,7 @@ class PlanningGrid(QFrame):
                 for ci in range(VISIBLE_WEEKS):
                     cell = Cell(self.editable, first_row=(s == 0))
                     # Je règle la taille des cases selon le zoom.
-                    cell.setMinimumSize(
-                    round(110 * self.zoom),
-                    round(52 * self.zoom)
-                    )
+                    cell.setMinimumSize(*self._cell_min())
                     cell.dropped.connect(self._on_drop)
                     cell.drag_hover.connect(self._on_hover)
                     self.grid.addWidget(cell, row, 2 + ci)
@@ -542,7 +626,7 @@ class PlanningGrid(QFrame):
         st = self.store
         blocks = st.blocks_at(w, d, s)
         if self.editable:
-            return [b for b in blocks if st.filiere_of(b) == st.filiere_id]
+            return [b for b in blocks if st.in_view(b)]     # y compris les cours partagés avec d'autres filières
         rid = self.resource_id
         return [b for b in blocks if rid and rid in (b.person_id, b.room_id, b.material_id)]
 
@@ -552,10 +636,9 @@ class PlanningGrid(QFrame):
             return "indisponible", "Indisponible"
         other = st.used_by(rid, w, d, s)
         if other:
-            fil = st.filiere_of(other)
-            if fil == st.filiere_id:        # la séance est déjà visible dans la case
+            if st.in_view(other):           # la séance est déjà visible dans la case
                 return "pris", ""
-            return "pris", f"Pris · {st.activity_name(other.activity_id)} ({st.filieres.get(fil, '?')})"
+            return "pris", f"Pris · {st.activity_name(other.activity_id)} ({st.audience_of(other)})"
         return "libre", ""
 
     def refresh(self) -> None:
@@ -656,25 +739,20 @@ class PlanningGrid(QFrame):
                     st.place_new(ident, w, d, start)
                     return
 
-                # Je récupère le jour et l'horaire.
-                jour = st.day_name(d)
-                horaire = st.time_label(start, span)
-
-                # J'ouvre ma nouvelle fenêtre.
-                fenetre = PlacementDialog(
-                    act.name, jour, horaire, self
-                )
+                # J'ouvre ma fenêtre au-dessus de la fenêtre principale (pas de la grille,
+                # plus haute que l'écran : le bouton Confirmer sortait de l'écran).
+                fenetre = PlacementDialog(st, act, w, d, start, self.window())
 
                 if fenetre.exec() != QDialog.DialogCode.Accepted:
                     return
 
                 # Je place une seule séance.
                 if fenetre.choix == "une_fois":
-                    st.place_new(ident, w, d, start)
+                    st.place_new(ident, w, d, start, fenetre.room_id)
 
-                # Je répète le cours chaque semaine.
+                # Je répète le cours chaque semaine, avec le même local.
                 elif fenetre.choix == "repetition":
-                    st.place_repeated(ident, w, d, start)
+                    st.place_repeated(ident, w, d, start, fenetre.room_id)
 
             dnd.on_drop(choisir_placement)
 
@@ -688,36 +766,56 @@ class PlanningGrid(QFrame):
 
     def _remove(self, bid: str) -> None:
         QTimer.singleShot(0, lambda: self.store.remove_block(bid))
-    def wheelEvent(self, event):
-    # Je zoome seulement si la touche Ctrl est enfoncée.
-     if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
-        direction = event.angleDelta().y()
+    # ------------------------------------------------------------------ zoom
+    def _cell_min(self) -> tuple[int, int]:
+        if self.zoom is None:
+            return self.FIT_W, self.FIT_H
+        return round(self.CELL_W * self.zoom), round(self.CELL_H * self.zoom)
 
-        if direction == 0:
+    def current_zoom(self) -> float:
+        """Facteur réellement affiché (en mode ajusté : d'après la taille actuelle des cases)."""
+        if self.zoom is not None:
+            return self.zoom
+        cell = next(iter(self.cells.values()), None)
+        return cell.height() / self.CELL_H if cell and cell.height() > 0 else 1.0
+
+    def set_zoom(self, zoom: float | None) -> None:
+        if zoom is not None:
+            zoom = round(max(self.ZOOM_MIN, min(self.ZOOM_MAX, zoom)), 2)
+        if zoom == self.zoom:
+            return
+        if self.zoom is None:                  # je retiens la taille « ajustée » pour pouvoir y revenir
+            self._fit_zoom = self.current_zoom()
+        self.zoom = zoom
+        size = self._cell_min()
+        for cell in self.cells.values():
+            cell.setMinimumSize(*size)
+        self.grid.invalidate()
+        self.updateGeometry()
+        self.zoom_changed.emit()
+
+    def zoom_in(self) -> None:
+        self.set_zoom(self.current_zoom() + self.ZOOM_STEP)
+
+    def zoom_out(self) -> None:
+        # En dessous de la taille « ajustée », la grille tient déjà à l'écran : je reviens à l'ajustement.
+        if self.zoom is None:
+            return
+        z = self.zoom - self.ZOOM_STEP
+        self.set_zoom(None if z <= self._fit_zoom + 1e-6 else z)
+
+    def zoom_fit(self) -> None:
+        self.set_zoom(None)
+
+    def wheelEvent(self, event):
+        # Je zoome seulement si la touche Ctrl est enfoncée.
+        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            direction = event.angleDelta().y()
+            if direction > 0:
+                self.zoom_in()
+            elif direction < 0:
+                self.zoom_out()
             event.accept()
             return
-
-        # Je limite le zoom entre 70 % et 160 %.
-        pas = 0.1 if direction > 0 else -0.1
-        nouveau_zoom = round(
-            max(0.7, min(1.6, self.zoom + pas)), 2
-        )
-
-        if nouveau_zoom != self.zoom:
-            self.zoom = nouveau_zoom
-
-            # Je redimensionne les cases existantes.
-            for cell in self.cells.values():
-                cell.setMinimumSize(
-                    round(110 * self.zoom),
-                    round(52 * self.zoom)
-                )
-
-            self.grid.invalidate()
-            self.updateGeometry()
-
-        event.accept()
-        return
-
-    # Sans Ctrl, je conserve le comportement normal.
-     super().wheelEvent(event)
+        # Sans Ctrl, je conserve le comportement normal.
+        super().wheelEvent(event)

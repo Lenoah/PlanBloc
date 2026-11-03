@@ -113,43 +113,91 @@ class DispoExport(Model):
         return self
 
 
-# ---------------------------------------------------------------- nos fichiers
-class Activity(Model):
+# ---------------------------------------------------------------- fichier du groupe « attribution »
+class Plain(BaseModel):
+    """Base pour le fichier d'attribution : ses clés sont déjà en snake_case."""
+    model_config = ConfigDict(extra="ignore")
+
+
+class Enseignant(Plain):
     id: str
-    name: str
-    person_id: str = ""
-    room_id: str = ""
-    material_id: str = ""
-    hours: int = Field(ge=1)
-    session_hours: int = Field(2, ge=1)     # durée d'une séance : 2 h, 4 h…
-    color: Optional[str] = None
-    filiere_id: str = ""                    # rempli au chargement
+    nom: str
+    email: str
+    total_heures: float = 0
 
 
-class Filiere(Model):
+class AA(Plain):
+    """Activité d'apprentissage (le cours) : c'est ce qu'on place dans le planning."""
+    code: str
+    intitule: str
+    heures_prevues: float = 0
+
+    @property
+    def bloc(self) -> str:
+        """1er chiffre du code (2ZZ0301 → « 2 »), sinon le préfixe (M2-GL → « M2 »)."""
+        return self.code[0] if self.code[:1].isdigit() else self.code.split("-")[0]
+
+
+class Groupe(Plain):
+    """Les étudiants qui suivent une AA ensemble. `options` = les filières concernées
+    (une seule : cours propre à la filière ; plusieurs ou aucune : tronc commun)."""
     id: str
-    name: str
-    activities: list[Activity] = Field(default_factory=list)
+    aa: str
+    nom: str = ""
+    options: list[str] = Field(default_factory=list)
+    heures_attribuees: float = 0
+    etat: str = ""
+    surplus_confirme: bool = False
 
 
-class ActivitiesFile(Model):
-    """activites.json — filières et activités à planifier (notre groupe, provisoire)."""
-    filieres: list[Filiere] = Field(min_length=1)
+class Attribution(Plain):
+    groupe: str
+    enseignant: str
+    heures: float
+    aa: str = ""            # depuis la version du 03/11 : code et intitulé de l'AA, redondants avec le groupe
+    intitule: str = ""
+
+
+class SurplusConfirme(Plain):
+    groupe: str
+    ecart: float = 0
+    justification: str = ""
+
+
+class AttributionFile(Plain):
+    """attribution*.json — produit par le groupe « attribution » (lecture seule)."""
+    format: str = ""
+    version: int = 0
+    genere_le: Optional[DateTime] = None
+    enseignants: list[Enseignant] = Field(default_factory=list)
+    aa: list[AA] = Field(default_factory=list)
+    groupes: list[Groupe] = Field(default_factory=list)
+    attributions: list[Attribution] = Field(default_factory=list)
+    surplus_confirmes: list[SurplusConfirme] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def _unique_ids(self):
-        seen: set[str] = set()
-        for f in self.filieres:
-            for a in f.activities:
-                if a.id in seen:
-                    raise ValueError(f"l'identifiant d'activité « {a.id} » est utilisé deux fois")
-                seen.add(a.id)
-                a.filiere_id = f.id
+    def _check_refs(self):
+        codes = {a.code for a in self.aa}
+        groupes = {g.id for g in self.groupes}
+        for g in self.groupes:
+            if g.aa not in codes:
+                raise ValueError(f"le groupe {g.id} renvoie à l'AA inconnue {g.aa}")
+        aa_of = {g.id: g.aa for g in self.groupes}
+        emails = {e.email.lower() for e in self.enseignants}
+        for a in self.attributions:
+            if a.groupe not in groupes:
+                raise ValueError(f"une attribution renvoie au groupe inconnu {a.groupe}")
+            if a.aa and a.aa != aa_of[a.groupe]:
+                raise ValueError(f"l'attribution du groupe {a.groupe} indique l'AA {a.aa} au lieu de {aa_of[a.groupe]}")
+            if a.enseignant.lower() not in emails:
+                raise ValueError(f"l'attribution du groupe {a.groupe} renvoie à l'enseignant inconnu {a.enseignant}")
         return self
 
 
+# ---------------------------------------------------------------- nos fichiers
 class Block(Model):
-    """Une séance posée dans la grille : `span` créneaux consécutifs à partir de `slot_id`."""
+    """Une séance posée dans la grille : `span` créneaux consécutifs à partir de `slot_id`.
+    `activity_id` = « groupe|email de l'enseignant ». `person_id` = email de l'enseignant."""
     id: str
     activity_id: str
     on: Date = Field(alias="date")
@@ -163,4 +211,4 @@ class Block(Model):
 class PlanningFile(Model):
     """planning.json — sauvegarde du planning (usage interne uniquement)."""
     blocks: list[Block] = Field(default_factory=list)
-    extra_activities: list[Activity] = Field(default_factory=list)
+    session_hours: dict[str, int] = Field(default_factory=dict)   # durée d'une séance choisie par activité

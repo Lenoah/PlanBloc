@@ -2,24 +2,204 @@
   "blocks": [
     {
       "id": "b1",
-      "activityId": "a2",
-      "date": "2026-12-01",
+      "activityId": "1ZZ0301-G1|sberge@he2b.be",
+      "date": "2026-10-15",
       "slotId": "s1",
       "span": 1,
-      "personId": "cmv49yo6f000106l4eo1amjca",
-      "roomId": "cmv4bf60c000306icnb3zzxcb",
-      "materialId": "cmv4bf60c000m06icn54irmv4"
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000906icnn4vp56r",
+      "materialId": ""
     },
     {
       "id": "b2",
-      "activityId": "a1",
-      "date": "2026-12-01",
+      "activityId": "1ZZ0301-G1|sberge@he2b.be",
+      "date": "2026-10-22",
+      "slotId": "s1",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000906icnn4vp56r",
+      "materialId": ""
+    },
+    {
+      "id": "b3",
+      "activityId": "1ZZ0301-G1|sberge@he2b.be",
+      "date": "2026-10-29",
+      "slotId": "s1",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000906icnn4vp56r",
+      "materialId": ""
+    },
+    {
+      "id": "b4",
+      "activityId": "1ZZ0301-G1|sberge@he2b.be",
+      "date": "2026-11-05",
+      "slotId": "s1",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000906icnn4vp56r",
+      "materialId": ""
+    },
+    {
+      "id": "b5",
+      "activityId": "1ZZ0301-G1|sberge@he2b.be",
+      "date": "2026-11-26",
+      "slotId": "s1",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000906icnn4vp56r",
+      "materialId": ""
+    },
+    {
+      "id": "b6",
+      "activityId": "1ZZ0301-G1|sberge@he2b.be",
+      "date": "2026-12-03",
+      "slotId": "s1",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000906icnn4vp56r",
+      "materialId": ""
+    },
+    {
+      "id": "b7",
+      "activityId": "1ZZ0301-G1|sberge@he2b.be",
+      "date": "2026-12-10",
+      "slotId": "s1",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000906icnn4vp56r",
+      "materialId": ""
+    },
+    {
+      "id": "b8",
+      "activityId": "1ZZ0301-G1|sberge@he2b.be",
+      "date": "2026-12-17",
+      "slotId": "s1",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000906icnn4vp56r",
+      "materialId": ""
+    },
+    {
+      "id": "b9",
+      "activityId": "1ZZ0301-G1|sberge@he2b.be",
+      "date": "2026-12-24",
+      "slotId": "s1",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000906icnn4vp56r",
+      "materialId": ""
+    },
+    {
+      "id": "b10",
+      "activityId": "1ZZ0301-G1|sberge@he2b.be",
+      "date": "2026-12-31",
+      "slotId": "s1",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000906icnn4vp56r",
+      "materialId": ""
+    },
+    {
+      "id": "b11",
+      "activityId": "3ZZ0302-G1|sberge@he2b.be",
+      "date": "2026-10-15",
       "slotId": "s3",
-      "span": 2,
-      "personId": "cmv49r1q0000106l50dbo6wab",
-      "roomId": "cmv4bf60c000f06ictjyr1f0r",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000a06icrs53njem",
+      "materialId": ""
+    },
+    {
+      "id": "b12",
+      "activityId": "3ZZ0302-G1|sberge@he2b.be",
+      "date": "2026-10-22",
+      "slotId": "s4",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000a06icrs53njem",
+      "materialId": ""
+    },
+    {
+      "id": "b13",
+      "activityId": "3ZZ0302-G1|sberge@he2b.be",
+      "date": "2026-10-29",
+      "slotId": "s4",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000a06icrs53njem",
+      "materialId": ""
+    },
+    {
+      "id": "b14",
+      "activityId": "3ZZ0302-G1|sberge@he2b.be",
+      "date": "2026-11-05",
+      "slotId": "s4",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000a06icrs53njem",
+      "materialId": ""
+    },
+    {
+      "id": "b15",
+      "activityId": "3ZZ0302-G1|sberge@he2b.be",
+      "date": "2026-11-26",
+      "slotId": "s4",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000a06icrs53njem",
+      "materialId": ""
+    },
+    {
+      "id": "b16",
+      "activityId": "3ZZ0302-G1|sberge@he2b.be",
+      "date": "2026-12-03",
+      "slotId": "s4",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000a06icrs53njem",
+      "materialId": ""
+    },
+    {
+      "id": "b17",
+      "activityId": "3ZZ0302-G1|sberge@he2b.be",
+      "date": "2026-12-10",
+      "slotId": "s4",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000a06icrs53njem",
+      "materialId": ""
+    },
+    {
+      "id": "b18",
+      "activityId": "3ZZ0302-G1|sberge@he2b.be",
+      "date": "2026-12-17",
+      "slotId": "s4",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000a06icrs53njem",
+      "materialId": ""
+    },
+    {
+      "id": "b19",
+      "activityId": "3ZZ0302-G1|sberge@he2b.be",
+      "date": "2026-12-24",
+      "slotId": "s4",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000a06icrs53njem",
+      "materialId": ""
+    },
+    {
+      "id": "b20",
+      "activityId": "3ZZ0302-G1|sberge@he2b.be",
+      "date": "2026-12-31",
+      "slotId": "s4",
+      "span": 1,
+      "personId": "sberge@he2b.be",
+      "roomId": "cmv4bf60c000a06icrs53njem",
       "materialId": ""
     }
   ],
-  "extraActivities": []
+  "sessionHours": {}
 }

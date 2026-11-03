@@ -8,7 +8,7 @@ from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (QButtonGroup, QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow,
                                QMessageBox, QPushButton, QStackedWidget, QVBoxLayout, QWidget)
 
-from .ui.dialogs import BlockDialog, ExportDialog, NewActivityDialog
+from .ui.dialogs import BlockDialog, ExportDialog
 from .ui.pages import ActivitiesView, ConflictsView, PlanningPage, ResourceView, SettingsView
 
 APP_NAME = "Planificateur d'activités"
@@ -89,7 +89,7 @@ class MainWindow(QMainWindow):
         self.activities = ActivitiesView(store)
         self.conflicts = ConflictsView(store)
         self.settings = SettingsView(store)
-        pages = [("Planning", self.planning), ("Activités", self.activities),
+        pages = [("Planning", self.planning), ("Cours", self.activities),
                  ("Personnes", ResourceView(store, "personne")), ("Locaux", ResourceView(store, "local")),
                  ("Matériels", ResourceView(store, "materiel")), ("Conflits", self.conflicts),
                  ("Paramètres", self.settings)]
@@ -104,8 +104,6 @@ class MainWindow(QMainWindow):
         self.topbar.tab_selected.connect(self.stack.setCurrentIndex)
         self.topbar.export_clicked.connect(self.open_export)
         self.planning.block_requested.connect(self.open_block)
-        self.planning.add_requested.connect(self.new_activity)
-        self.activities.add_requested.connect(self.new_activity)
         self.conflicts.fix_requested.connect(self.open_block)
         store.changed.connect(self._on_changed)
 
@@ -127,12 +125,6 @@ class MainWindow(QMainWindow):
     def _show_block(self, bid: str) -> None:
         if self.store.block(bid) is not None:
             BlockDialog(self.store, bid, self).open()
-
-    def new_activity(self) -> None:
-        if not self.store.resources["personne"]:
-            QMessageBox.information(self, APP_NAME, "Importez d'abord les fichiers de disponibilité.")
-            return
-        NewActivityDialog(self.store, self).open()
 
     def open_export(self) -> None:
         ExportDialog(self.store, self).open()

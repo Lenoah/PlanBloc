@@ -1,14 +1,14 @@
-"""Colonne « Activités à planifier » : une carte avec jauge par activité."""
+"""Colonne « Cours à planifier » : une carte avec jauge par cours (AA · groupe · enseignant)."""
 from __future__ import annotations
 
-from PySide6.QtCore import QPoint, Qt, Signal
+from PySide6.QtCore import QPoint, Qt
 from PySide6.QtWidgets import (QApplication, QFrame, QGraphicsOpacityEffect, QHBoxLayout, QScrollArea,
-                               QVBoxLayout, QWidget)
+                               QSizePolicy, QToolButton, QVBoxLayout, QWidget)
 
 from .. import theme
-from ..store import fmt_hours
+from ..store import TRONC, fmt_hours
 from . import dnd
-from .common import Dot, ElidedLabel, Gauge, button, label, repolish
+from .common import Dot, ElidedLabel, Gauge, label, repolish
 
 
 class ActivityCard(QFrame):
@@ -35,14 +35,30 @@ class ActivityCard(QFrame):
         info = QHBoxLayout()
         info.setContentsMargins(16, 1, 0, 7)
         info.setSpacing(6)
-        person = ElidedLabel(store.name(act.person_id) or "Intervenant à définir")
+        person = ElidedLabel(store.name(act.person_id) or "Enseignant à attribuer")
         person.setStyleSheet(f"font-size: 12px; color: {theme.MUTED}; background: transparent;")
         person.setToolTip(person.fullText())
         info.addWidget(person, 1)
-        session = label(f"séance {fmt_hours(act.session_hours)}", size=11, color="#4a5a6b")
-        session.setToolTip(f"Chaque séance dure {fmt_hours(act.session_hours)}.")
+        # Durée d'une séance : un clic passe à la durée suivante (2 h → 4 h → 2 h).
+        hours = store.session_hours(act)
+        choices = store.session_choices()
+        nxt = choices[(choices.index(hours) + 1) % len(choices)] if hours in choices else choices[0]
+        session = QToolButton()
+        session.setObjectName("SessionBtn")
+        session.setText(f"séance {fmt_hours(hours)}")
+        session.setCursor(Qt.CursorShape.PointingHandCursor)
+        session.setToolTip(f"Chaque séance dure {fmt_hours(hours)}. Cliquez pour passer à {fmt_hours(nxt)}.")
+        session.clicked.connect(lambda: store.set_session_hours(act.id, nxt))
         info.addWidget(session)
         lay.addLayout(info)
+        shared = [o for o in act.options] if len(act.options) > 1 else ([] if act.options else [TRONC])
+        code = f"{act.code} · {act.groupe_nom}" + (f" · avec {len(shared)} filières" if len(shared) > 1 else
+                                                   f" · {TRONC.lower()}" if shared else "")
+        where = label(code, size=11, color="#8a98a8")
+        where.setContentsMargins(16, 0, 0, 6)
+        where.setToolTip("Suivi par : " + (", ".join(act.options) or TRONC)
+                         + ". Une séance placée ici apparaît dans toutes ces filières.")
+        lay.addWidget(where)
         gauge = Gauge()
         gauge.set_values(total, done)
         lay.addWidget(gauge)
@@ -55,11 +71,13 @@ class ActivityCard(QFrame):
                                size=11, bold=True, color="#1d7a43" if self.full else "#a16207"))
         lay.addLayout(bottom)
 
+        # Hauteur fixe : avec beaucoup de cours, la liste défile au lieu d'écraser les cartes.
+        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
         if self.full:
             eff = QGraphicsOpacityEffect(self)
             eff.setOpacity(0.6)
             self.setGraphicsEffect(eff)
-            self.setToolTip("Toutes les heures de cette activité sont placées.")
+            self.setToolTip("Toutes les heures de ce cours sont placées.")
         else:
             self.setCursor(Qt.CursorShape.OpenHandCursor)
             span = store.session_span(act)
@@ -86,7 +104,6 @@ class ActivityCard(QFrame):
 
 class ActivityRail(QFrame):
     """Déposer un bloc du planning ici le retire (sa jauge redevient jaune)."""
-    add_requested = Signal()
 
     def __init__(self, store, parent=None):
         super().__init__(parent)
@@ -101,12 +118,12 @@ class ActivityRail(QFrame):
         lay.setSpacing(8)
         head = QHBoxLayout()
         head.setSpacing(6)
-        head.addWidget(label("Activités à planifier", size=14, bold=True))
+        head.addWidget(label("Cours à planifier", size=14, bold=True))
         self.count = label(muted=True)
         head.addWidget(self.count)
         head.addStretch(1)
         lay.addLayout(head)
-        lay.addWidget(label("Glissez une activité sur un créneau : les cases se colorent en vert, orange ou "
+        lay.addWidget(label("Glissez un cours sur un créneau : les cases se colorent en vert, orange ou "
                             "rouge selon les disponibilités. Glissez une séance ici pour la retirer.",
                             size=12, muted=True, wrap=True))
 
@@ -124,10 +141,6 @@ class ActivityRail(QFrame):
         scroll.viewport().setStyleSheet("background: transparent;")
         lay.addWidget(scroll, 1)
 
-        add = button("+  Nouvelle activité", "dashed")
-        add.clicked.connect(self.add_requested)
-        lay.addWidget(add)
-
         store.changed.connect(self.refresh)
         self.refresh()
 
@@ -138,11 +151,14 @@ class ActivityRail(QFrame):
             if w:
                 w.hide()
                 w.deleteLater()
-        acts = self.store.filiere_activities()
+        acts = self.store.view_activities()
         for act in acts:
             self.list_lay.insertWidget(self.list_lay.count() - 1, ActivityCard(self.store, act))
         left = sum(self.store.remaining_hours(a) for a in acts)
         self.count.setText(f"· {fmt_hours(left)} à placer")
+        if not acts:
+            empty = label("Aucun cours pour cette sélection.", size=12, muted=True, wrap=True)
+            self.list_lay.insertWidget(0, empty)
 
     def _set_hover(self, on: bool) -> None:
         if self.property("dropHover") != on:

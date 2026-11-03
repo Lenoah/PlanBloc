@@ -76,6 +76,8 @@ QLabel#Badge { background: #e03131; color: #ffffff; border-radius: 9px; padding:
 QScrollArea { background: transparent; border: none; }
 #ActCard { background: #ffffff; border: 1px solid #dfe5ec; border-radius: 8px; }
 #ActCard:hover { border: 1px solid #b5c2d1; }
+#ActCard QToolButton#SessionBtn { background: #eef2f6; border: none; border-radius: 9px; padding: 1px 7px; font-size: 11px; color: #33414f; }
+#ActCard QToolButton#SessionBtn:hover { background: #dbe8fb; color: #2563eb; }
 QLabel#Info { background: #fff6e5; border: 1px solid #f7d79a; border-radius: 7px; color: #7a4b00; padding: 10px 12px; }
 #DlgFooter { background: #fafbfd; border-top: 1px solid #edf1f5; }
 QDialog { background: #ffffff; }
