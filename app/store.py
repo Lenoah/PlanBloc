@@ -781,6 +781,122 @@ class Store(QObject):
         self._recompute()
         self._commit(self.check(b).status,
                      f"« {self.activity_name(b.activity_id)} » déplacée : {self.describe(b)}." + self._issues(b))
+            # =====================================================
+    # SELECTION ET DEPLACEMENT DE PLUSIEURS SEANCES
+    # =====================================================
+
+    def group_targets(self, ids, anchor, w, d, s):
+
+        # Je récupère la séance utilisée comme référence.
+        ref = self.block(anchor)
+
+        if ref is None:
+            return [], "Séance de référence introuvable."
+
+        aw, ad, a_s = self.pos(ref)
+
+        targets = []
+
+        # Je calcule la nouvelle position de chaque séance.
+        for bid in dict.fromkeys(ids):
+
+            b = self.block(bid)
+
+            if b is None:
+                return [], "Une séance est introuvable."
+
+            bw, bd, bs = self.pos(b)
+
+            # Je conserve les écarts entre les séances.
+            nw, nd = divmod(
+                bw * len(self.days)
+                + bd
+                + (w - aw) * len(self.days)
+                + d - ad,
+                len(self.days)
+            )
+
+            ns = bs + s - a_s
+
+            # Je vérifie si la nouvelle position est autorisée.
+            reason = self.fits(nw, nd, ns, b.span)
+
+            if reason:
+                return [], reason
+
+            targets.append((b, nw, nd, ns))
+
+        return targets, None
+
+
+    def move_group(self, ids, anchor, w, d, s):
+
+        # Je vérifie toutes les destinations avant
+        # de déplacer les séances sélectionnées.
+        targets, reason = self.group_targets(
+            ids, anchor, w, d, s
+        )
+
+        if reason or not targets:
+
+            self.message.emit(
+                "rouge",
+                reason or "Aucune séance sélectionnée."
+            )
+
+            return False
+
+        # Je déplace toutes les séances ensemble.
+        for b, nw, nd, ns in targets:
+
+            self._move_to(b, nw, nd, ns)
+
+        # Je recalcule les positions et les conflits.
+        self._recompute()
+
+        # Je compte les séances qui présentent un conflit.
+        bad = sum(
+            self.check(b).is_conflict
+            for b, *_ in targets
+        )
+
+        # J'affiche un message après le déplacement.
+        self._commit(
+            "orange" if bad else "ok",
+            f"{len(targets)} séances déplacées "
+            f"— {bad} en conflit."
+        )
+
+        return True
+
+
+    def remove_group(self, ids):
+
+        # Je récupère les identifiants sélectionnés.
+        ids = set(ids)
+
+        # Je compte les séances avant la suppression.
+        before = len(self.blocks)
+
+        # Je retire uniquement les séances sélectionnées.
+        self.blocks = [
+            b for b in self.blocks
+            if b.id not in ids
+        ]
+
+        nombre = before - len(self.blocks)
+
+        if nombre > 0:
+
+            # Je recalcule les heures restantes
+            # et les conflits du planning.
+            self._recompute()
+
+            # Je mets à jour l'application.
+            self._commit(
+                "incomplet",
+                f"{nombre} séances retirées du planning."
+            )
 
     def remove_block(self, bid: str) -> None:
         b = self.block(bid)
